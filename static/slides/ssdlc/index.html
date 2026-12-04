@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SSDLC when exploits are cheap · Samarthya</title>
-<meta name="description" content="A slide walk-through of a secure development life cycle for a time of 48,000 CVEs a year and AI-assisted exploits.">
+<meta name="description" content="A slide walk-through of a secure development life cycle for a time of 48,000 CVEs a year and AI-assisted exploits. Updated December 2026.">
 <link rel="icon" href="/favicon-32x32.png">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reset.min.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/5.1.0/reveal.min.css">
@@ -75,8 +75,21 @@
   <h1>SSDLC when exploits are cheap</h1>
   <div class="bar"></div>
   <p class="muted">Shipping software when new CVEs arrive faster than fixes,<br>and an LLM can turn a CVE description into an exploit.</p>
-  <p class="small muted" style="margin-top:2em">Samarthya · <a href="/posts/ssdlc-in-the-age-of-ai-exploits/">read the full post</a> · press <code>Esc</code> for the overview</p>
-  <aside class="notes">A fire inspection once a year works when fires are rare. Sparks now fall every day.</aside>
+  <p class="small muted" style="margin-top:2em">Samarthya · updated December 2026 · <a href="/posts/ssdlc-in-the-age-of-ai-exploits/">read the full post</a> · press <code>Esc</code> for the overview</p>
+  <aside class="notes">An annual fire inspection works when fires are rare. When sparks fly every day, you need a detector in every room, sprinklers for the small fires, and a person for the big ones.</aside>
+</section>
+
+<!-- 1b. What changed -->
+<section>
+  <div class="kicker">Updated 4 December 2026</div>
+  <h2>What changed in this version</h2>
+  <ul class="small">
+    <li><strong>Malicious packages get their own check.</strong> 96.5% of npm records in OSV are malware, not bugs: every new dependency is checked at the pull request.</li>
+    <li><strong>Scanners only see what is declared.</strong> A script from a CDN or a copied library never shows up in a report.</li>
+    <li><strong>One bug, one ticket.</strong> Findings are grouped by alias, and versions compared inside their own ecosystem.</li>
+    <li><strong>Severity doesn't wait for NVD.</strong> Use the CNA's score when NVD has none.</li>
+    <li>Plainer wording, a simpler loop chart, a keywords slide at the end.</li>
+  </ul>
 </section>
 
 <!-- 2. Mind map -->
@@ -102,11 +115,13 @@ mindmap
       CISA BOD 26-04
     The loop
       Commit · PR · Merge
+      Malware check on new deps
       Nightly SBOM rescan
       Triage · Fix · Verify
-    Data lake
+    One store
       SARIF + SBOM
-      KEV + EPSS
+      Group by alias
+      KEV + EPSS + CNA score
       Exposure + owner
     LLM + human
       Trivial: bot PR
@@ -140,9 +155,9 @@ mindmap
   <div class="kicker">The old way</div>
   <h2>"SDLC plus a scan at the end" fails</h2>
   <div class="cols3">
-    <div class="card"><h3>Too late</h3><p class="small">A finding at release competes with a deadline. The deadline usually wins.</p></div>
-    <div class="card"><h3>A snapshot</h3><p class="small">Clean on Tuesday, vulnerable on Wednesday: a dependency got a CVE. Your code did not change.</p></div>
-    <div class="card"><h3>A report</h3><p class="small">A PDF of 400 findings is a to-do list nobody owns.</p></div>
+    <div class="card"><h3>Too late</h3><p class="small">A gate the week before release competes with the deadline. The deadline usually wins.</p></div>
+    <div class="card"><h3>A snapshot</h3><p class="small">Code unchanged for a year can gain a critical CVE overnight through a dependency.</p></div>
+    <div class="card"><h3>Reports, not fixes</h3><p class="small">A long PDF of findings with no owner and no due date does not get fixed.</p></div>
   </div>
 </section>
 
@@ -185,21 +200,21 @@ mindmap
 <!-- 7. The loop with timeboxes -->
 <section>
   <div class="kicker">The loop</div>
-  <h2>Every stage has a trigger and a timebox</h2>
+  <h2>Seven stages, each with a feed, a gate and a clock</h2>
   <div class="chart" data-mermaid="loop"></div>
 <script type="text/plain" class="mermaid-src" id="loop">
 flowchart TB
   subgraph BUILD["While you build"]
     direction LR
     C["1 · Commit<br/>secrets scan<br/><b>seconds</b>"]:::block
-    P["2 · Pull request<br/>SAST diff, deps, IaC<br/><b>under 10 min</b>"]:::block
+    P["2 · Pull request<br/>SAST diff, new deps + malware<br/><b>under 10 min</b>"]:::block
     M["3 · Merge to main<br/>full scan, SBOM, sign<br/><b>under 30 min</b>"]:::track
     C --> P --> M
   end
   subgraph RUN["After you ship"]
     direction LR
     N["4 · Nightly<br/>rescan shipped SBOMs<br/><b>overnight</b>"]:::key
-    T["5 · Triage<br/>KEV, EPSS, exposure<br/><b>same day</b>"]:::track
+    T["5 · Triage<br/>group by alias; KEV, EPSS<br/><b>same day</b>"]:::track
     F["6 · Fix<br/>bot or human PR<br/><b>3 / 14 / 30 days</b>"]:::track
     V["7 · Verify<br/>rescan closes it<br/><b>next run</b>"]:::track
     N --> T --> F --> V
@@ -209,7 +224,7 @@ flowchart TB
   classDef track fill:#22121a,stroke:#64748b,color:#f3e9eb
   classDef key fill:#ef4444,stroke:#fff,color:#fff
 </script>
-  <p class="small"><span class="pill t0">blocks</span> only new criticals and secrets &nbsp;·&nbsp; <span class="pill" style="background:#ef4444;outline:2px solid #fff">stage 4</span> is where most new risk appears</p>
+  <p class="small"><span class="pill t0">blocks</span> only new criticals, secrets and malicious packages &nbsp;·&nbsp; <span class="pill" style="background:#ef4444;outline:2px solid #fff">stage 4</span> is where most new risk appears</p>
 </section>
 
 <!-- 7b. Feed and vectors per level -->
@@ -225,7 +240,7 @@ flowchart LR
   end
   subgraph L2["2 · Pull request"]
     direction TB
-    F2[/"code, lockfile,<br/>IaC diffs"/] --> C2["Semgrep · OSV<br/>Trivy config"] --> V2{{"Injection A05<br/>Misconfig A02<br/>Bad dep A03 · T1195.001"}}:::vec
+    F2[/"code, lockfile,<br/>IaC diffs"/] --> C2["Semgrep · OSV<br/>(bugs + MAL-)<br/>Trivy config"] --> V2{{"Injection A05<br/>Misconfig A02<br/>Bad or malicious dep<br/>A03 · T1195.001"}}:::vec
   end
   subgraph L3["3 · Merge + build"]
     direction TB
@@ -269,7 +284,7 @@ flowchart LR
   classDef t2 fill:#ca8a04,stroke:#fff,color:#fff
   classDef t3 fill:#64748b,stroke:#fff,color:#fff
 </script>
-  <p class="tiny muted">My heuristic, loosely modelled on CISA BOD 26-04. The EPSS cut-off is a starting guess, to be tuned on your own data.</p>
+  <p class="tiny muted">My heuristic, loosely modelled on CISA BOD 26-04. The EPSS cut-off is a starting guess, to be tuned on your own data. A <code>MAL-</code> finding skips the tree: remove the package now and rotate what it could read.</p>
 </section>
 
 <!-- 9. Tier values chart -->
@@ -303,18 +318,34 @@ xychart-beta
     <tr><th>Job</th><th>Tool</th><th>Licence</th><th>Stage</th></tr>
     <tr><td>Secrets</td><td>Gitleaks</td><td>MIT</td><td>Commit, PR</td></tr>
     <tr><td>SAST</td><td>Semgrep CE</td><td>LGPL-2.1</td><td>PR, merge</td></tr>
-    <tr><td>SCA</td><td>OSV-Scanner</td><td>Apache-2.0</td><td>PR, merge</td></tr>
+    <tr><td>SCA + malicious packages</td><td>OSV-Scanner</td><td>Apache-2.0</td><td>PR, merge</td></tr>
     <tr><td>Containers, IaC, SBOM</td><td>Trivy</td><td>Apache-2.0</td><td>Merge</td></tr>
     <tr><td>DAST</td><td>ZAP baseline</td><td>Apache-2.0</td><td>Nightly</td></tr>
     <tr><td>SBOM monitoring</td><td>Dependency-Track</td><td>Apache-2.0</td><td>Nightly</td></tr>
     <tr><td>Findings store</td><td>DefectDojo</td><td>BSD-3-Clause</td><td>Triage</td></tr>
   </table>
   <p class="small muted">Everything writes SARIF or a CycloneDX SBOM, so it can land in one place.</p>
+  <p class="small"><strong>Blind spot:</strong> SCA reads manifests and lockfiles. A script from a CDN or a copied-in library is invisible: list those per service and check them yourself.</p>
+</section>
+
+<!-- 10b. Lessons from OSV -->
+<section>
+  <div class="kicker">Learned since the first version</div>
+  <h2>Three lessons from OSV's raw data</h2>
+  <div class="cols3">
+    <div class="card"><h3>Mostly malware</h3><div class="stat">96.5%</div>
+      <div class="stat-label">of npm records in OSV are <code>MAL-</code> malicious packages (225,390 of 233,654). Check before you install.</div></div>
+    <div class="card"><h3>"Fixed" depends on who</h3><div class="stat">2.10</div>
+      <div class="stat-label">Ubuntu 18.04's <em>patched</em> Log4j, below upstream's fix in 2.15.0. Distros backport; compare within the ecosystem.</div></div>
+    <div class="card"><h3>One bug, many records</h3><div class="stat">17</div>
+      <div class="stat-label">records linked to Log4Shell. Group by alias and upstream: one bug, one ticket.</div></div>
+  </div>
+  <p class="tiny muted">Counted from the OSV data export and API, 4 December 2026. Details: <a href="/posts/three-things-osv-dev-taught-me/">Three things osv.dev taught me</a></p>
 </section>
 
 <!-- 11. Data lake -->
 <section>
-  <div class="kicker">The common data lake</div>
+  <div class="kicker">One place for every finding</div>
   <h2>Scanners know the bug. You know the context.</h2>
   <div class="chart" data-mermaid="lake"></div>
 <script type="text/plain" class="mermaid-src" id="lake">
@@ -325,9 +356,9 @@ flowchart TB
   end
   subgraph Context
     direction LR
-    KEV[CISA KEV] ~~~ EP[FIRST EPSS] ~~~ OWN[Exposure + owner]
+    KEV[CISA KEV] ~~~ EP[FIRST EPSS] ~~~ CNA[CNA score<br/>if NVD has none] ~~~ OWN[Exposure + owner]
   end
-  D[("Findings store<br/>DefectDojo · Dependency-Track")]
+  D[("Findings store<br/>grouped by alias<br/>DefectDojo · Dependency-Track")]
   TR["triage.py<br/>policy as code"]
   Scanners -- "SARIF / SBOM" --> D
   D --> TR
@@ -351,6 +382,7 @@ flowchart TB
     <li>No bot writes to <code>main</code>. Branch protection applies to bots too.</li>
     <li>A finding closes when the <strong>rescan</strong> agrees, not when the PR merges.</li>
     <li>Pick the model by the data: local open-weight for sensitive code, hosted where allowed.</li>
+    <li>Major upgrades stay human: OSV-Scanner's "relax" fix cleared 50 findings with three changed lines, two of them breaking.</li>
   </ul>
   <p class="tiny muted">Pattern from Google DeepMind's CodeMender: validate first, then "all patches … are reviewed by human researchers".</p>
 </section>
@@ -384,19 +416,49 @@ flowchart TB
   <div class="cols">
     <div class="card"><h3>Still unsure</h3>
       <ul class="small">
-        <li>How much to trust an LLM fix with only unit tests behind it</li>
-        <li>Reachability analysis that works across languages</li>
-        <li>Whether EPSS 0.10 is the right cut-off</li>
+        <li>How far to trust the assisted lane: fuzzing validated AIxCC patches; most teams have unit tests</li>
+        <li>Reachability: until tooling matures, <code>exposed</code> is a blunt stand-in</li>
+        <li>EPSS 0.10 and 3/14/30 days are reasoned, not measured: tune on a quarter of data</li>
       </ul></div>
     <div class="card"><h3>Keep</h3>
       <ul class="small">
         <li>Security in every stage, plus nightly rescans of shipped software</li>
         <li>Timebox by risk: exploited + exposed gets days</li>
-        <li>One store; triage policy as code</li>
+        <li>One store, grouped by alias; triage policy as code</li>
         <li>Bots and LLMs write; humans merge</li>
       </ul></div>
   </div>
-  <p class="small" style="margin-top:1em">Full post, sources and the <code>triage.py</code> script: <a href="/posts/ssdlc-in-the-age-of-ai-exploits/">samarthya.me/posts/ssdlc-in-the-age-of-ai-exploits</a></p>
+  <p class="small" style="margin-top:1em">Run something like this? I'd like to hear what broke. Full post, sources and <code>triage.py</code>: <a href="/posts/ssdlc-in-the-age-of-ai-exploits/">samarthya.me/posts/ssdlc-in-the-age-of-ai-exploits</a></p>
+</section>
+
+<!-- 15. Keywords -->
+<section>
+  <div class="kicker">Quick reference</div>
+  <h2>Keywords</h2>
+  <div class="cols">
+    <table>
+      <tr><td><strong>SAST</strong></td><td>Static analysis of <em>your</em> code</td></tr>
+      <tr><td><strong>SCA</strong></td><td>Checking your <em>dependencies</em> for known bugs</td></tr>
+      <tr><td><strong>DAST</strong></td><td>Probing the <em>running</em> app from outside</td></tr>
+      <tr><td><strong>SBOM</strong></td><td>List of every component in a build</td></tr>
+      <tr><td><strong>SARIF</strong></td><td>JSON format for scanner findings</td></tr>
+      <tr><td><strong>IaC</strong></td><td>Infrastructure as code: Terraform, manifests</td></tr>
+      <tr><td><strong>Provenance</strong></td><td>Signed record of what was built from what (SLSA)</td></tr>
+      <tr><td><strong>Reachability</strong></td><td>Does your code call the vulnerable function?</td></tr>
+      <tr><td><strong>HITL</strong></td><td>Human in the loop: a person approves</td></tr>
+    </table>
+    <table>
+      <tr><td><strong>CVE</strong></td><td>Public ID for one vulnerability</td></tr>
+      <tr><td><strong>CNA</strong></td><td>The organisation that issues (and often scores) a CVE</td></tr>
+      <tr><td><strong>NVD</strong></td><td>NIST's copy of CVEs, plus its own analysis</td></tr>
+      <tr><td><strong>CVSS</strong></td><td>0–10 severity: how bad it <em>could</em> be</td></tr>
+      <tr><td><strong>KEV</strong></td><td>CISA's list of bugs exploited right now</td></tr>
+      <tr><td><strong>EPSS</strong></td><td>Chance of exploitation in the next 30 days</td></tr>
+      <tr><td><strong>Alias</strong></td><td>Another ID for the same bug (GHSA ↔ CVE)</td></tr>
+      <tr><td><strong>Backport</strong></td><td>A fix copied into an older version</td></tr>
+      <tr><td><strong>T0–T3</strong></td><td>Fix tiers: 3, 14, 30 days, next upgrade</td></tr>
+    </table>
+  </div>
 </section>
 
 </div>
