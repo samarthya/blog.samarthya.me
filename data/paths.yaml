@@ -54,59 +54,57 @@ paths:
     see_also:
       text: "Older AI and data posts, from TF-IDF to RAG, are on the AI reading map."
       post: ai-reading-map
-    # TODO(Samarthya): the `learn` lines below are yours to write: what *you* understood after each post.
-    # Until then each step shows the post's description.
     stages:
       - name: "The maths underneath"
         steps:
           - post: ai-ground-up-0-maths-cheat-sheet
-            learn: ""
+            learn: "The vectors, dot products and matrices every later post leans on."
             tip: "Keep it open beside the others."
           - post: ai-ground-up-1-maths-behind-llms
-            learn: ""
+            learn: "The four bits of maths an LLM runs: vectors, matrices, softmax, gradients."
           - post: ai-ground-up-2-probability
-            learn: ""
+            learn: "Why every answer is a probability, and what temperature and top-p change."
           - post: ai-ground-up-3-what-gpus-do
-            learn: ""
+            learn: "Why AI runs on GPUs, and why memory, not compute, is usually the limit."
       - name: "How a model is made"
         steps:
           - post: what-model-weights-are
-            learn: ""
+            learn: "What a weight is, and how 30 billion of them become a 19 GB file."
           - post: how-an-llm-is-built-1-data-and-design
-            learn: ""
+            learn: "The nine stages from raw text to model; then data, tokenizer and design."
           - post: how-an-llm-is-built-2-pre-training
-            learn: ""
+            learn: "Pre-training is guessing the next word, trillions of times, across thousands of GPUs."
           - post: how-an-llm-is-built-3-base-to-assistant
-            learn: ""
+            learn: "How fine-tuning and reinforcement learning turn a base model into an assistant."
           - post: ai-ground-up-4-frontier-models
-            learn: ""
+            learn: "What \"frontier model\" means, and what it shouldn't mean when you choose one."
       - name: "Using models well"
         steps:
           - post: ai-ground-up-5-using-models-well
-            learn: ""
+            learn: "Decide what success looks like and build a test set first; then choose the model."
           - post: ai-in-practice-3-tokens-and-tokenomics
-            learn: ""
+            learn: "What a token is, why context windows end, and how the bill is counted."
           - post: ollama-vs-colibri-beginners-guide
-            learn: ""
+            learn: "Two ways to run a model on your own machine, and which to try first."
           - post: can-a-local-model-write-my-blog
-            learn: ""
+            learn: "Where a local 30B model helps a writer, and where it gets facts wrong."
       - name: "Building with models"
         steps:
           - post: ai-in-practice-1-choosing-a-framework
-            learn: ""
+            learn: "What each layer of the AI stack does, from PyTorch to LangChain."
           - post: ai-in-practice-4-tools-and-agents
-            learn: ""
+            learn: "How a model goes from answering to acting: function calls and the agent loop."
           - post: ai-in-practice-5-mcp
-            learn: ""
+            learn: "One standard plug between models and tools, and the security rules that come with it."
       - name: "Checking what a model wrote"
         steps:
           - post: colibri-writes-a-network-scanner
-            learn: ""
+            learn: "What a local model's code got wrong, and what memory did to its speed."
           - post: testing-ai-code-1-read-before-you-run
-            learn: ""
+            learn: "Read generated code first: find every call that can delete a file."
           - post: testing-ai-code-2-installs-but-tests-fail
-            learn: ""
+            learn: "Installing isn't working: its own tests couldn't even start."
           - post: testing-ai-code-3-one-fix-from-disaster
-            learn: ""
+            learn: "A one-line fix can delete the last copy of a file; tests must catch it."
           - post: testing-ai-code-4-web-ui-front-door
-            learn: ""
+            learn: "A local web page needs a real Host check, or DNS rebinding gets in."
