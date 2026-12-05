@@ -142,8 +142,9 @@ series that matters for one reason: mTLS doubles the signatures, and every one o
 
 The first time I ran that `openssl` command, on Windows, the chain didn't end at Sectigo. The issuer was the
 antivirus on my laptop. As far as I can tell, it inspects encrypted traffic by ending my connection itself, opening
-its own to GitHub, and handing me a certificate it signed with a root it had installed on my machine. Everything still said
-"Verification: OK", because my computer trusts that root.
+its own to GitHub, and handing me a certificate it signed with a root it had installed in Windows' list of trusted
+roots. OpenSSL, which keeps its own list, noticed: "unable to verify the first certificate". A small Go program, which
+uses the Windows list, accepted the same certificate without a word.
 
 Nothing was broken, but it taught me two things: the seal is only as good as the list of roots you trust, and when
 you measure a connection, make sure you're measuring the one you think you are. (The output above is from Linux,
