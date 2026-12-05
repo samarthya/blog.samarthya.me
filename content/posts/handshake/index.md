@@ -7,7 +7,7 @@ categories: ["technical"]
 tags: ["handshake", "security", "ssl"]
 aliases: ["/wps/2023/02/22/handshake/"]
 recovered: "Internet Archive snapshot 2026-05-17"
-lastmod: 2026-12-05T11:55:00-05:00
+lastmod: 2026-12-05T13:30:00-05:00
 ---
 
 {{< alert "circle-info" >}}
@@ -88,6 +88,114 @@ the certificate, because every encrypted record carries the same outer type, app
 ([section 5.2](https://www.rfc-editor.org/rfc/rfc9846#section-5.2)). I know it's in there only because the RFC says
 what comes after the ServerHello.
 
+### The Google capture, field by field
+
+The table is the summary. This is what tshark actually printed for Google's first three records, with
+`tshark -r hs.pcap -Y "tcp.stream==1 && tls.handshake.type==1" -O tls -V` (and `type==2` for the ServerHello).
+`-O tls` prints only the TLS layer, so my machine's addresses aren't in it. I have removed lines that don't matter here
+and cut long lists and hex values; `[…]` marks each cut. The highlighted lines are the ones explained below.
+
+None of this is secret. Anyone on the network path sees these two messages exactly as I do. The random values and the
+key shares are used once and are worthless after the connection; the one revealing field is the server name.
+
+#### 1. My ClientHello
+
+```text {hl_lines=[5,7,9,10,11,12,15,18,20,21,23,27,30]}
+Transport Layer Security
+    TLSv1 Record Layer: Handshake Protocol: Client Hello
+        Length: 1491
+        Handshake Protocol: Client Hello
+            Version: TLS 1.2 (0x0303)
+            Random: e733084f9a6d08f6e8231ac3d442042026ae58367624d18fdb29a8322129ff24
+            Session ID: 7022f8ca512997c56be3b49f347648fc0fcbb0150fc31bcc66a4cddccb4eaeb3
+            Cipher Suites (35 suites)
+                Cipher Suite: TLS_AES_256_GCM_SHA384 (0x1302)
+                Cipher Suite: TLS_CHACHA20_POLY1305_SHA256 (0x1303)
+                Cipher Suite: TLS_AES_128_GCM_SHA256 (0x1301)
+                Cipher Suite: TLS_AES_128_CCM_SHA256 (0x1304)
+                Cipher Suite: TLS_ECDHE_ECDSA_WITH_AES_256_GCM_SHA384 (0xc02c)
+                [… 13 more TLS_ECDHE_… suites …]
+                Cipher Suite: TLS_RSA_WITH_AES_256_GCM_SHA384 (0x009d)
+                [… 7 more TLS_RSA_WITH_… and 9 TLS_DHE_RSA_… suites …]
+            Extension: server_name (len=19)
+                    Server Name: www.google.com
+            Extension: supported_groups (len=6)
+                    Supported Group: Unknown (0x11ec)
+                    Supported Group: x25519 (0x001d)
+            Extension: signature_algorithms (len=34)
+                    Signature Algorithm: ecdsa_secp256r1_sha256 (0x0403)
+                    Signature Algorithm: ecdsa_secp384r1_sha384 (0x0503)
+                    [… 14 more, including ed25519, RSA-PSS and RSA PKCS#1 …]
+            Extension: supported_versions (len=5)
+                Supported Version: TLS 1.3 (0x0304)
+                Supported Version: TLS 1.2 (0x0303)
+            Extension: key_share (len=1222)
+                    Key Share Entry: Group: Unknown (4588), Key Exchange length: 1216
+                        Key Exchange: fc05d02733c0a84c6740d5c9176baaa0178e85a4c7a4c34d…
+            [… 7 more extensions, from renegotiation_info to compress_certificate …]
+```
+
+- **`Version: TLS 1.2` and `supported_versions: TLS 1.3`.** The old version field is frozen: in TLS 1.3 it "MUST be
+  set to 0x0303, which is the version number for TLS 1.2", and the real offer moves to the supported_versions
+  extension ([RFC 9846, section 4.2.2](https://www.rfc-editor.org/rfc/rfc9846#section-4.2.2)). Servers that choked on
+  a higher number are the reason.
+- **`Session ID`.** TLS 1.3 doesn't use it, but in compatibility mode a client "MUST generate a new 32-byte value"
+  (same section). Watch for it again in the ServerHello.
+- **The first four cipher suites are TLS 1.3.** Their names hold only the symmetric part, cipher, mode and hash,
+  because the key exchange is negotiated separately. The other 31 are TLS 1.2 suites that OpenSSL also offers in case
+  the server is older. `TLS_RSA_WITH_AES_256_GCM_SHA384` is exactly the method my 2023 list described: the client
+  encrypts a secret with the server's RSA key. It is still offered for TLS 1.2, and TLS 1.3 can't use it.
+- **`Server Name: www.google.com`.** The name of the site travels in the clear, so anyone on the path can see where I
+  am connecting, even though they can't see what I send.
+- **`supported_groups`.** The key exchanges I accept, in order. `0x11ec` is X25519MLKEM768; tshark 3.4 is older than
+  the name. `x25519` is the classic fallback.
+- **`signature_algorithms`.** The signatures I will accept from the server. This is the second asymmetric job:
+  proving who's talking.
+- **`key_share`, 1,216 bytes.** The public half of my one-time key pair, for X25519MLKEM768 only.
+
+#### 2. Google's ServerHello
+
+```text {hl_lines=[7,8,10,13,14]}
+Transport Layer Security
+    TLSv1.2 Record Layer: Handshake Protocol: Server Hello
+        Length: 1210
+        Handshake Protocol: Server Hello
+            Version: TLS 1.2 (0x0303)
+            Random: 881ab74d930645023a61f646481ea964ed2d6e3fd6694d98eef5e175ec377df3
+            Session ID: 7022f8ca512997c56be3b49f347648fc0fcbb0150fc31bcc66a4cddccb4eaeb3
+            Cipher Suite: TLS_AES_256_GCM_SHA384 (0x1302)
+            Extension: key_share (len=1124)
+                    Key Share Entry: Group: Unknown (4588), Key Exchange length: 1120
+                        Key Exchange: 83bbdd7cb4c90ead3b6a8aba2e2fbe4b81591417706fed8c…
+            Extension: supported_versions (len=2)
+                Supported Version: TLS 1.3 (0x0304)
+    TLSv1.3 Record Layer: Change Cipher Spec Protocol: Change Cipher Spec
+        Length: 1
+```
+
+- **`Session ID` is mine, echoed back.** The server returns "the contents of the client's legacy_session_id field"
+  ([RFC 9846, section 4.2.3](https://www.rfc-editor.org/rfc/rfc9846#section-4.2.3)).
+- **`Cipher Suite: TLS_AES_256_GCM_SHA384`.** Google picked the first of my four TLS 1.3 suites. From now on the
+  session is AES-256 in GCM mode.
+- **`key_share`, 1,120 bytes.** Google's half for the same group. With both halves each side can now compute the same
+  secret; someone who copied both halves can't.
+- **`supported_versions: TLS 1.3`.** This, not the frozen version field, is where the server says which version it
+  chose.
+- **`Change Cipher Spec`, 1 byte.** The costume for old middleboxes, described below.
+
+#### 3. The first encrypted record
+
+```text {hl_lines=[3,5]}
+Transport Layer Security
+    TLSv1.3 Record Layer: Application Data Protocol: http-over-tls
+        Opaque Type: Application Data (23)
+        Length: 2639
+        Encrypted Application Data: 40d2c4758bbe6f60fa7b0e56e4e1698bd1e0d04cfcb814b6…
+```
+
+That is all an eavesdropper gets from here on: an outer type that always says application data, a length, and bytes.
+Google's certificate, its signature and its Finished message are inside, and tshark can't tell them apart.
+
 ### GitHub: asked to try again
 
 | # | Direction | Record | What's inside |
@@ -133,7 +241,7 @@ cost is one extra round trip, and a connection that is not post-quantum.
 
 ### References
 
-- [RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc9846): IETF, July 2026; sections 1.3 (what changed from TLS 1.2), 2.1 (HelloRetryRequest), 4.2.3 (its special random value), 5.2 (the outer record type), appendix E.4 (the dummy ChangeCipherSpec)
+- [RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc9846): IETF, July 2026; sections 1.3 (what changed from TLS 1.2), 2.1 (HelloRetryRequest), 4.2.2 (the frozen version field and session ID), 4.2.3 (the ServerHello, the echoed session ID and HelloRetryRequest's special random value), 5.2 (the outer record type), appendix E.4 (the dummy ChangeCipherSpec)
 - [RFC 10024, Post-Quantum Traditional (PQ/T) Hybrid Key Agreement Mechanisms for TLS 1.3](https://www.rfc-editor.org/rfc/rfc10024): IETF, August 2026; the X25519MLKEM768 code point (4588) and the key-share sizes
 - [TLS, Wireshark Wiki](https://wiki.wireshark.org/TLS): Wireshark; TLS dissection, display filters and decryption
 - [The Illustrated TLS 1.3 Connection](https://tls13.xargs.org/): every byte of a TLS 1.3 connection explained and reproduced, the best companion to a capture like this

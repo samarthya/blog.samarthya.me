@@ -895,3 +895,7 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 .dark .path-more { color: rgb(var(--color-neutral-400)); }
 .path-banner h1 { line-height: 1.1; margin-bottom: .5rem; }
 .path-more a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Highlighted lines in code blocks (```text {hl_lines=[...]}): the theme's grey is too faint to point at a field. */
+.chroma .hl { background-color: rgba(var(--color-primary-500), .16) !important;
+  box-shadow: inset 3px 0 0 rgb(var(--color-primary-500)); }
