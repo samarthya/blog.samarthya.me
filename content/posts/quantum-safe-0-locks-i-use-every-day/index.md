@@ -74,8 +74,15 @@ TLS 1.3" that replaced the original RFC 8446 and kept the version number.
 
 The simplest lock is a house key cut twice: GitHub keeps one copy, I keep the other, and either of us can lock or
 unlock the box. This is **symmetric** or *shared-key* encryption, and its workhorse is **AES**. It's fast, so it carries the
-actual data. The name on that line says AES, with a 128-bit key, in GCM mode, which also checks that nothing was
-altered, plus **SHA-256**, a hash we'll meet below.
+actual data. The name on that line says AES, with a 128-bit key, in **GCM** mode, plus **SHA-256**, a hash we'll
+meet below.
+
+AES on its own only scrambles one 128-bit block at a time; a *mode* says how to use it on a whole message. **GCM**
+(Galois/Counter Mode) encrypts with a counter and adds a short tag that proves nothing was altered, so it locks and
+seals in one step. Its one strict rule: never use the same number (the IV, or nonce) twice with the same key. NIST's
+GCM standard says that rule "is almost as important as the secrecy of the key"
+([SP 800-38D](https://doi.org/10.6028/NIST.SP.800-38D)), and TLS 1.3 builds a fresh one for every record from a
+counter.
 
 It has one big problem. How did GitHub and my laptop get the same key, when they've never met and every packet
 between them crosses networks I don't control?
@@ -202,3 +209,5 @@ that puzzle called the discrete logarithm. The next post is about why those puzz
 - [RFC 7748, Elliptic Curves for Security](https://www.rfc-editor.org/rfc/rfc7748): IRTF; X25519, 32-byte strings, used for Diffie-Hellman
 - [RFC 8032, Edwards-Curve Digital Signature Algorithm (EdDSA)](https://www.rfc-editor.org/rfc/rfc8032): IRTF; Ed25519's performance and key and signature sizes
 - [RFC 2104, HMAC: Keyed-Hashing for Message Authentication](https://www.rfc-editor.org/rfc/rfc2104): IETF; what HMAC is
+- [NIST SP 800-38D, Galois/Counter Mode (GCM) and GMAC](https://doi.org/10.6028/NIST.SP.800-38D): NIST, November 2007; what GCM provides and its IV uniqueness rule
+- RFC 9846, section 5.3 "Per-Record Nonce": the per-record nonce built from the record sequence number
