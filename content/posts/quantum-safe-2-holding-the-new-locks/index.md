@@ -1,6 +1,7 @@
 ---
 title: "Holding the new locks in my hand"
 date: 2026-12-05T12:39:00-05:00
+lastmod: 2026-12-05T13:40:00-05:00
 description: "ML-KEM, ML-DSA and SLH-DSA are no longer names in a NIST table. A 30-line Go program agrees a key with ML-KEM, an OpenSSL loop signs a file with all three, and a short list shows where the new locks already run."
 categories: ["technical"]
 tags: ["security", "learning", "pqc", "golang"]
@@ -144,6 +145,10 @@ run, and who is helping with that.
 | **ML-KEM-768** | The parameter set Go recommends for most applications |
 | **Hybrid key exchange** | A classic curve and ML-KEM together (X25519MLKEM768), safe if either holds |
 | **DER** | The binary encoding OpenSSL uses for keys; it adds a few bytes of labels around the raw key |
+
+<!-- series-next -->
+**Next in this series:** [Who's already working on it?]({{< relref "/posts/quantum-safe-3-who-is-the-pqca" >}})
+<!-- /series-next -->
 
 ## Takeaways
 

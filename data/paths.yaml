@@ -42,7 +42,7 @@ paths:
       - name: "Getting ready"
         steps:
           - post: quantum-safe-3-who-is-the-pqca
-            soon: true
+            learn: "Who the PQCA is, what it builds, and its four-step advice."
           - post: quantum-safe-4-where-is-my-crypto
             soon: true
           - post: quantum-safe-5-what-broke-with-cbomkit
