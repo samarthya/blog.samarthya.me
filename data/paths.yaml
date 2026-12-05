@@ -17,6 +17,9 @@ paths:
     stages:
       - name: "The locks you already use"
         steps:
+          - post: ssl-tls
+            learn: "Symmetric vs asymmetric, cipher vs mode: the four words everything else uses."
+            tip: "Start here if the words are new. Written in 2023, updated December 2026."
           - post: quantum-safe-0-locks-i-use-every-day
             learn: "What one gh command does on the wire: key exchange, signatures, AES and hashes, each in plain words."
           - post: crypto-words-cheat-sheet
@@ -24,6 +27,9 @@ paths:
             tip: "Keep it open beside the others and look things up as you go."
           - post: tls-rulebook-new-edition-rfc-9846
             learn: "What an RFC is, and what changed when the standard behind HTTPS was rewritten as RFC 9846."
+          - post: handshake
+            learn: "Two real TLS 1.3 handshakes, captured and read field by field, including a HelloRetryRequest."
+            tip: "Hands-on: the December 2026 update at the end."
           - post: my-antivirus-answered-for-github
             learn: "Why a measurement can be wrong without any error, and how to check who you are really talking to."
             tip: "Hands-on: the checker is on GitHub, in Go and Python."
