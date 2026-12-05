@@ -20,7 +20,12 @@ laptop.
 
 While writing about [the locks I use every day]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}) I
 wanted one line of evidence: which key exchange does a real site use today? Go makes that easy. Since Go 1.25 a
-connection reports the key-exchange group it used, so this is the whole program:
+connection reports the key-exchange group it used, and Python can do the same since 3.15, so this is the whole
+program in either:
+
+{{< tabs >}}
+
+{{< tab label="Go" >}}
 
 ```go
 package main
@@ -45,6 +50,31 @@ func main() {
 }
 ```
 
+{{< /tab >}}
+
+{{< tab label="Python" >}}
+
+```python
+import socket
+import ssl
+import sys
+
+ctx = ssl.create_default_context()
+for host in sys.argv[1:]:
+    try:
+        with socket.create_connection((host, 443)) as raw, ctx.wrap_socket(raw, server_hostname=host) as tls:
+            issuer = dict(field[0] for field in tls.getpeercert()["issuer"])
+            print(f"{host:<16} {tls.group()}  issuer: {issuer.get('commonName')}")
+    except (OSError, ssl.SSLError) as err:
+        print(f"{host:<16} error: {err}")
+```
+
+`tls.group()` needs Python 3.15 or later, built with OpenSSL 3.2 or later.
+
+{{< /tab >}}
+
+{{< /tabs >}}
+
 My first version printed only the group, and on my Windows laptop it said:
 
 ```text
@@ -59,7 +89,7 @@ later". It was exactly the answer I hoped for, which should have been the first 
 
 The second warning came from OpenSSL. Asked about the same connection on the same laptop, it named a certificate
 issuer I didn't expect: not GitHub's certificate authority, but the antivirus on my laptop. And it complained:
-"unable to verify the first certificate". So I added the issuer to my Go program (the version above), and there it
+"unable to verify the first certificate". So I added the issuer to my program (the version above), and there it
 was again:
 
 ```text
@@ -68,7 +98,8 @@ www.google.com   X25519MLKEM768  issuer: <the antivirus root>
 ```
 
 Go hadn't complained because it uses Windows' list of trusted roots, and the antivirus had added its own root to that
-list. OpenSSL keeps a separate list, so it was the only one to notice.
+list. Later I ran the Python version on the same laptop, and it accepted the certificate too and printed the same two
+lines. The `openssl` command keeps its own list, so it was the only one to notice.
 
 ## What's actually happening: HTTPS interception
 
@@ -130,7 +161,9 @@ I nearly published a wrong fact, and the way I nearly did it is worth more than 
 2. **Measure from two places.** My laptop and a clean environment (a Linux VM, a CI runner, a cloud shell). If they
    disagree, the difference is the story.
 3. **Force the question.** Offering only the group I care about (`-groups X25519MLKEM768`) turns "what did we end up
-   with?" into a yes-or-no answer from the server.
+   with?" into a yes-or-no answer from the server. In Python that's `ctx.set_groups("X25519MLKEM768")`, and it
+   matters: on my Ubuntu, Python offered only X25519 by default, even to Google, because it follows the system's
+   OpenSSL settings.
 4. **Write down where a measurement came from**, next to the result.
 
 ## Keywords
@@ -157,5 +190,7 @@ I nearly published a wrong fact, and the way I nearly did it is worth more than 
 
 - [HTTPS Interception Weakens TLS Security (TA17-075A)](https://www.cisa.gov/news-events/alerts/2017/03/16/https-interception-weakens-tls-security): CISA, March 2017 (archived); how interception works, trusted certificates on clients, what the client can and can't verify, risks
 - [Package crypto/tls](https://pkg.go.dev/crypto/tls): Go standard library documentation; ConnectionState and the X25519MLKEM768 identifier
+- [ssl, TLS/SSL wrapper for socket objects](https://docs.python.org/3.15/library/ssl.html): Python 3.15 documentation; `SSLSocket.group()` and `SSLContext.set_groups()`
+- [What's New in Python 3.15](https://docs.python.org/3.15/whatsnew/3.15.html): Python; released 9 October 2026, `group()` requires OpenSSL 3.2 or later
 - [RFC 9846, The Transport Layer Security (TLS) Protocol Version 1.3](https://www.rfc-editor.org/rfc/rfc9846): IETF, July 2026; the handshake and server authentication the interception product takes over
 - [Post-Quantum Key Agreement at Cloudflare](https://pq.cloudflareresearch.com/): Cloudflare Research; a server that accepts X25519MLKEM768
