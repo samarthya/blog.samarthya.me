@@ -146,7 +146,8 @@ I nearly published a wrong fact, and the way I nearly did it is worth more than 
 
 ## Takeaways
 
-- My Windows laptop's antivirus answered every HTTPS connection itself, so my test measured the antivirus, not GitHub.
+- My Windows laptop's antivirus answered every HTTPS connection itself, so my test only ever saw its own connection to
+  the antivirus, never the one to GitHub.
 - Through it, GitHub looked post-quantum-ready; directly, on 4 December 2026, it refused X25519MLKEM768.
 - HTTPS interception creates two connections; you can only see the first, and the second is the one that crosses the
   internet.

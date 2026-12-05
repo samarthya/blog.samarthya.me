@@ -1,7 +1,7 @@
-"""Banners (banner.svg -> feature.png) and body diagrams (overview.svg) for two standalone TLS posts:
-the RFC 9846 "new edition" post and the antivirus interception story.
+"""Banners (banner.svg -> feature.png) and body diagrams (overview.svg) for standalone TLS posts:
+the RFC 9846 "new edition" post, the antivirus interception story and the crypto cheat sheet.
 
-Run from the repo root:  python tools/covers/tls_notes.py [preview-dir]
+Run from the repo root:  python tools/covers/tls_notes.py [preview-dir] [rfc|antivirus|cheatsheet ...]
 """
 import pathlib
 import subprocess
@@ -137,7 +137,7 @@ def antivirus():
     o = backdrop([(300, 380, 190, RED, .18), (900, 380, 190, TEAL, .2), (1100, 80, 140, VIOLET, .2)])
     o += (f'<text x="60" y="76" fill="{TEAL}" font-size="17" font-weight="700" letter-spacing="3.5">ONE MACHINE, TWO ANSWERS · 4 DEC 2026</text>'
           f'<text x="60" y="126" fill="{INK}" font-size="44" font-weight="800">Two connections, one hidden</text>'
-          f'<text x="60" y="162" fill="{SOFT}" font-size="20">Through the antivirus I measured the antivirus. Directly, GitHub said no to the hybrid.</text>')
+          f'<text x="60" y="162" fill="{SOFT}" font-size="20">On Windows my test stopped at the antivirus. From Linux, GitHub turned the hybrid down.</text>')
     for row, (h, col, y) in enumerate([("WINDOWS · THROUGH THE ANTIVIRUS", AMBER, 196), ("LINUX · DIRECT", GREEN, 410)]):
         o += card(60, y, 1080, 186, stroke=col)
         o += t(84, y + 32, h, 13, col, 700, ls=2.5)
@@ -162,6 +162,71 @@ def antivirus():
     write(slug, banner_alt, b, o)
 
 
+# ---------- crypto cheat sheet ----------
+def cheatsheet():
+    slug = "crypto-words-cheat-sheet"
+    b = backdrop([(880, 330, 230, VIOLET, .2), (300, 560, 170, TEAL, .2), (1120, 90, 130, CYAN, .18)])
+    b += kicker("A REFRESHER") + big(["The crypto words", "I kept looking up"], "One sheet for the names in my TLS and quantum posts.")
+    # three fanned index cards with real names on them
+    cards = [(-6, 610, 250, AMBER, ["AES-128-GCM", "SHA-384", "HKDF"]),
+             (0, 802, 222, TEAL, ["X25519", "ECDSA P-256", "Ed25519"]),
+             (6, 994, 250, VIOLET, ["ML-KEM", "ML-DSA", "SLH-DSA"])]
+    for rot, x, y, col, words in cards:
+        cx, cy = x + 85, y + 120
+        b += f'<g transform="rotate({rot} {cx} {cy})">'
+        b += card(x, y, 170, 240, stroke=col)
+        b += f'<rect x="{x}" y="{y}" width="170" height="10" rx="5" fill="{col}" fill-opacity=".8"/>'
+        for i, w in enumerate(words):
+            b += t(x + 85, y + 76 + i * 56, w, 17, INK, 700, "middle", mono=True)
+        b += '</g>'
+    banner_alt = ("Three fanned index cards with the names I kept looking up: AES-128-GCM, SHA-384 and HKDF; X25519, "
+                  "ECDSA P-256 and Ed25519; ML-KEM, ML-DSA and SLH-DSA.")
+
+    o = backdrop([(300, 380, 190, TEAL, .2), (900, 380, 190, VIOLET, .18), (1100, 80, 140, CYAN, .2)])
+    o += (f'<text x="60" y="76" fill="{TEAL}" font-size="17" font-weight="700" letter-spacing="3.5">CHEAT SHEET</text>'
+          f'<text x="60" y="126" fill="{INK}" font-size="44" font-weight="800">The tabs I kept open, on one page</text>'
+          f'<text x="60" y="162" fill="{SOFT}" font-size="20">One line per word; the full tables are in the post.</text>')
+    # A: three jobs
+    o += card(60, 192, 340, 210) + t(84, 222, "THE THREE JOBS", 13, TEAL, 700, ls=2.5)
+    for i, (job, ex, col) in enumerate([("agree a key", "X25519 · ML-KEM", CYAN), ("prove who's talking", "ECDSA · ML-DSA", VIOLET),
+                                        ("encrypt the data", "AES · ChaCha20", GREEN), ("hashes throughout", "SHA-256 · HMAC", AMBER)]):
+        y = 256 + i * 38
+        o += f'<circle cx="92" cy="{y - 5}" r="6" fill="{col}"/>' + t(108, y, job, 16, INK, 700) + t(380, y, ex, 13, SOFT, 400, "end", mono=True)
+    # B: AES modes
+    o += card(420, 192, 340, 210) + t(444, 222, "AES MODES", 13, TEAL, 700, ls=2.5)
+    for i, (m, what, col) in enumerate([("ECB", "repeats patterns", RED), ("CBC", "chains blocks", SOFT),
+                                        ("CTR", "encrypts a counter", SOFT), ("GCM", "counter + tag", GREEN)]):
+        y = 256 + i * 30
+        o += t(444, y, m, 16, col, 800, mono=True) + t(500, y, what, 15, INK, 500)
+    o += t(444, 384, "never reuse an IV with one key", 14, AMBER, 700)
+    # C: reading a suite
+    o += card(780, 192, 360, 210) + t(804, 222, "READING A TLS 1.3 SUITE", 13, TEAL, 700, ls=2.5)
+    parts = [("TLS_", SOFT, "protocol"), ("AES_128_", CYAN, "cipher, key"), ("GCM_", GREEN, "mode"), ("SHA256", AMBER, "hash, HKDF")]
+    x = 804
+    for s, col, lab in parts:
+        w = len(s) * 12.6
+        o += t(x, 280, s, 21, col, 800, mono=True)
+        o += f'<line x1="{x + 2}" y1="292" x2="{x + w - 8}" y2="292" stroke="{col}" stroke-width="3"/>'
+        o += t(x + (w - 6) / 2, 318 + (0 if lab != "mode" else 24), lab, 13, col, 600, "middle")
+        x += w
+    o += t(804, 384, "key exchange and signature: agreed separately", 13, SOFT)
+    # D: hash sizes
+    o += card(60, 422, 520, 178) + t(84, 452, "HASH OUTPUT SIZES (BITS)", 13, TEAL, 700, ls=2.5)
+    for i, (h, bits) in enumerate([("SHA-256", 256), ("SHA-384", 384), ("SHA-512", 512)]):
+        y = 478 + i * 38
+        o += t(84, y + 17, h, 15, INK, 700, mono=True)
+        o += f'<rect x="180" y="{y}" width="{bits * 0.62:.0f}" height="22" rx="4" fill="{AMBER}" fill-opacity=".75"/>'
+        o += t(180 + bits * 0.62 + 10, y + 17, str(bits), 14, SOFT, 600)
+    # E: new locks
+    o += card(600, 422, 540, 178) + t(624, 452, "THE NEW LOCKS", 13, TEAL, 700, ls=2.5)
+    for i, (n, fips, job, col) in enumerate([("ML-KEM", "FIPS 203", "agree a key", CYAN), ("ML-DSA", "FIPS 204", "sign", VIOLET),
+                                             ("SLH-DSA", "FIPS 205", "sign, hash-based backup", GREEN)]):
+        y = 494 + i * 38
+        o += t(624, y, n, 18, col, 800, mono=True) + t(744, y, fips, 14, SOFT, 600, mono=True) + t(844, y, job, 16, INK, 600)
+    write(slug, banner_alt, b, o)
+
+
 if __name__ == "__main__":
-    rfc()
-    antivirus()
+    which = {"rfc": rfc, "antivirus": antivirus, "cheatsheet": cheatsheet}
+    for name in (sys.argv[2:] or which):
+        which[name]()
