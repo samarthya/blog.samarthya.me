@@ -1,9 +1,9 @@
 ---
-title: "The rulebook behind the browser padlock got a new edition"
+title: "The padlock's new rulebook"
 date: 2026-12-05T00:27:00-05:00
 description: "In July 2026 the standard behind every HTTPS connection was rewritten as RFC 9846, and the version number didn't change. What an RFC is, what the new edition changes in plain words, and why a 'minor update' still matters."
 categories: ["technical"]
-tags: ["security", "learning"]
+tags: ["security", "learning", "tls"]
 featureimage: "feature.png"
 draft: false
 ---

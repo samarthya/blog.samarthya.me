@@ -4,7 +4,7 @@ date: 2026-12-04T22:20:00-05:00
 lastmod: 2026-12-05T08:45:00-05:00
 description: "I type gh commands all day without thinking about the security underneath. So I followed one command onto the wire and decoded what I found: key exchange, signatures, AES and hashes, what each one does in plain words, and how mTLS adds one more signature."
 categories: ["technical"]
-tags: ["security", "learning", "pqc"]
+tags: ["security", "learning", "pqc", "tls"]
 series: ["Getting ready for quantum computers"]
 series_order: 0
 featureimage: "feature.png"

@@ -3,7 +3,7 @@ title: "The crypto words I kept looking up"
 date: 2026-12-05T08:45:00-05:00
 description: "A one-page refresher for every cryptography name in my posts on TLS and the quantum threat: the three jobs, AES and its modes (ECB, CBC, CTR, GCM), AEAD, hashes, HKDF, key exchange, signatures and curve names, the new post-quantum standards, and the TLS and inventory words. One line each, with the standard it comes from."
 categories: ["technical"]
-tags: ["security", "learning", "pqc"]
+tags: ["security", "learning", "pqc", "tls"]
 featureimage: "feature.png"
 draft: false
 ---

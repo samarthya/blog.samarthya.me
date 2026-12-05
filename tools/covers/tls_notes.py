@@ -75,7 +75,7 @@ def book(x, y, w, h, col, title, edition, year, glow=False):
 def rfc():
     slug = "tls-rulebook-new-edition-rfc-9846"
     b = backdrop([(880, 320, 230, TEAL, .22), (280, 560, 170, VIOLET, .2), (1120, 90, 130, CYAN, .18)])
-    b += kicker("A NEW EDITION") + big(["The rulebook behind", "the browser padlock"], "TLS 1.3, rewritten in 2026. Same version number.")
+    b += kicker("A NEW EDITION") + big(["The padlock's", "new rulebook"], "TLS 1.3, rewritten in 2026. Same version number.")
     b += book(640, 230, 200, 260, DIM, "TLS 1.3", "RFC 8446", "2018")
     b += book(900, 210, 220, 290, TEAL, "TLS 1.3", "RFC 9846", "July 2026", glow=True)
     b += f'<rect x="980" y="180" width="150" height="34" rx="17" fill="{AMBER}" fill-opacity=".18" stroke="{AMBER}"/>' + t(1055, 203, "2nd edition", 15, AMBER, 700, "middle")

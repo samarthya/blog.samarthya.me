@@ -3,7 +3,7 @@ title: "My antivirus answered for GitHub"
 date: 2026-12-04T23:27:00-05:00
 description: "A 20-line Go program told me GitHub used post-quantum key exchange. It didn't. The answer came from the antivirus on my own laptop, which quietly sits in the middle of every HTTPS connection. How I found out, what HTTPS interception is, and how I check a connection now."
 categories: ["technical"]
-tags: ["security", "learning", "pqc", "golang"]
+tags: ["security", "learning", "pqc", "golang", "tls"]
 featureimage: "feature.png"
 draft: false
 ---
