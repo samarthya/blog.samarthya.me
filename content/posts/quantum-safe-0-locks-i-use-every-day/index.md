@@ -1,6 +1,7 @@
 ---
 title: "The locks I use every day without noticing"
 date: 2026-12-04T22:20:00-05:00
+lastmod: 2026-12-04T23:27:00-05:00
 description: "I type gh commands all day without thinking about the security underneath. So I followed one command onto the wire and decoded what I found: key exchange, signatures, AES and hashes, what each one does in plain words, and how mTLS adds one more signature."
 categories: ["technical"]
 tags: ["security", "learning", "pqc"]
@@ -148,7 +149,8 @@ uses the Windows list, accepted the same certificate without a word.
 
 Nothing was broken, but it taught me two things: the seal is only as good as the list of roots you trust, and when
 you measure a connection, make sure you're measuring the one you think you are. (The output above is from Linux,
-where the real chain shows.)
+where the real chain shows.) The whole story, and what GitHub really negotiates, is in
+[My test said GitHub was quantum-ready]({{< relref "/posts/my-antivirus-answered-for-github" >}}).
 
 ## The one split that matters
 
