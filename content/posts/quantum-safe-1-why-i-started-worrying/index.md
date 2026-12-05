@@ -1,5 +1,5 @@
 ---
-title: "Why I started worrying about a computer that doesn't exist yet"
+title: "Saved today, read tomorrow"
 date: 2026-12-05T01:27:00-05:00
 description: "In 1943 the US Army began saving Soviet telegrams it couldn't read, and read some of them years later. The same patience now threatens the locks the internet has used since 1977, and that is why everyone suddenly talks about being 'quantum-safe'."
 categories: ["technical"]

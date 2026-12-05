@@ -188,7 +188,7 @@ that puzzle called the discrete logarithm. The next post is about why those puzz
 | **mTLS** | Mutual TLS: the client also presents a certificate and signs the handshake |
 
 <!-- series-next -->
-**Next in this series:** [Why I started worrying about a computer that doesn't exist yet]({{< relref "/posts/quantum-safe-1-why-i-started-worrying" >}})
+**Next in this series:** [Saved today, read tomorrow]({{< relref "/posts/quantum-safe-1-why-i-started-worrying" >}})
 <!-- /series-next -->
 
 ## Takeaways
