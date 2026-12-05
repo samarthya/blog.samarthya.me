@@ -1,6 +1,7 @@
 ---
 title: "My antivirus answered for GitHub"
 date: 2026-12-04T23:27:00-05:00
+lastmod: 2026-12-05T10:30:00-05:00
 description: "A 20-line Go program told me GitHub used post-quantum key exchange. It didn't. The answer came from the antivirus on my own laptop, which quietly sits in the middle of every HTTPS connection. How I found out, what HTTPS interception is, and how I check a connection now."
 categories: ["technical"]
 tags: ["security", "learning", "pqc", "golang", "tls"]
@@ -74,6 +75,8 @@ for host in sys.argv[1:]:
 {{< /tab >}}
 
 {{< /tabs >}}
+
+Both versions are in [samarthya/git-pqc](https://github.com/samarthya/git-pqc) on GitHub, ready to run.
 
 My first version printed only the group, and on my Windows laptop it said:
 
@@ -188,6 +191,7 @@ I nearly published a wrong fact, and the way I nearly did it is worth more than 
 
 ## References
 
+- [samarthya/git-pqc](https://github.com/samarthya/git-pqc): the Go and Python checker from this post
 - [HTTPS Interception Weakens TLS Security (TA17-075A)](https://www.cisa.gov/news-events/alerts/2017/03/16/https-interception-weakens-tls-security): CISA, March 2017 (archived); how interception works, trusted certificates on clients, what the client can and can't verify, risks
 - [Package crypto/tls](https://pkg.go.dev/crypto/tls): Go standard library documentation; ConnectionState and the X25519MLKEM768 identifier
 - [ssl, TLS/SSL wrapper for socket objects](https://docs.python.org/3.15/library/ssl.html): Python 3.15 documentation; `SSLSocket.group()` and `SSLContext.set_groups()`
