@@ -5,6 +5,7 @@ description: "Every AI, machine-learning and data post on this site in one place
 featureimage: "feature.png"
 categories: ["technical"]
 tags: ["ai", "ml", "llm", "data-analytics"]
+lastmod: 2026-12-05T12:30:00-05:00
 draft: false
 ---
 
@@ -12,6 +13,9 @@ draft: false
 I've written about AI and data on and off since 2023, one post at a time. Read in this order, they tell
 one story: from how machines learn, to how language models work, to building with them, to letting them act.
 {{< /lead >}}
+
+This map covers the posts up to October 2026. For the newer ones, from the maths underneath to testing code a model
+wrote, in the order I'd read them, follow the [Understanding LLMs learning path](/paths/llms/).
 
 ## 1. How machines learn
 

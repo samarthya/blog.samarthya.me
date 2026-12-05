@@ -1,0 +1,112 @@
+# Learning paths (/paths/): one ordered route per subject, across series and standalone posts.
+# content/paths/_content.gotmpl makes one page per path; layouts/paths/ draws them.
+#
+# Each step:
+#   post:  the post's folder name under content/posts/ (a typo fails the build)
+#   learn: what the reader understands after it, one line. Empty = the post's own description is shown.
+#   tip:   optional, e.g. "Keep it open beside the others" or "Skip if you know what a hash is"
+#   soon:  true for a post that is still a draft; it is left out until published (no build error)
+paths:
+  - id: quantum-safe
+    title: "Quantum-safe crypto"
+    glyph: "PQ"
+    from: "#0d9488"
+    to: "#312e81"
+    summary: "From the padlock in your browser to a plan for the day quantum computers can break it."
+    for: "Anyone who uses HTTPS, SSH or Git every day and wants to know what quantum computers change. No maths needed."
+    stages:
+      - name: "The locks you already use"
+        steps:
+          - post: quantum-safe-0-locks-i-use-every-day
+            learn: "What one gh command does on the wire: key exchange, signatures, AES and hashes, each in plain words."
+          - post: crypto-words-cheat-sheet
+            learn: "Every name in this path in one place: AES and its modes, hashes, X25519, ML-KEM and the rest."
+            tip: "Keep it open beside the others and look things up as you go."
+          - post: tls-rulebook-new-edition-rfc-9846
+            learn: "What an RFC is, and what changed when the standard behind HTTPS was rewritten as RFC 9846."
+          - post: my-antivirus-answered-for-github
+            learn: "Why a measurement can be wrong without any error, and how to check who you are really talking to."
+            tip: "Hands-on: the checker is on GitHub, in Go and Python."
+      - name: "Why quantum changes things"
+        steps:
+          - post: quantum-safe-1-why-i-started-worrying
+            learn: "Harvest now, decrypt later: why messages sent today are already at risk, and what quantum-safe means."
+          - post: quantum-safe-2-holding-the-new-locks
+            soon: true
+      - name: "Getting ready"
+        steps:
+          - post: quantum-safe-3-who-is-the-pqca
+            soon: true
+          - post: quantum-safe-4-where-is-my-crypto
+            soon: true
+          - post: quantum-safe-5-what-broke-with-cbomkit
+            soon: true
+          - post: quantum-safe-6-how-i-am-getting-ready
+            soon: true
+
+  - id: llms
+    title: "Understanding LLMs"
+    glyph: "AI"
+    from: "#d946ef"
+    to: "#312e81"
+    summary: "From the maths underneath to building with models, and checking the code they write."
+    for: "Engineers who use LLMs and want to know what is going on inside, one step at a time."
+    see_also:
+      text: "Older AI and data posts, from TF-IDF to RAG, are on the AI reading map."
+      post: ai-reading-map
+    # TODO(Samarthya): the `learn` lines below are yours to write: what *you* understood after each post.
+    # Until then each step shows the post's description.
+    stages:
+      - name: "The maths underneath"
+        steps:
+          - post: ai-ground-up-0-maths-cheat-sheet
+            learn: ""
+            tip: "Keep it open beside the others."
+          - post: ai-ground-up-1-maths-behind-llms
+            learn: ""
+          - post: ai-ground-up-2-probability
+            learn: ""
+          - post: ai-ground-up-3-what-gpus-do
+            learn: ""
+      - name: "How a model is made"
+        steps:
+          - post: what-model-weights-are
+            learn: ""
+          - post: how-an-llm-is-built-1-data-and-design
+            learn: ""
+          - post: how-an-llm-is-built-2-pre-training
+            learn: ""
+          - post: how-an-llm-is-built-3-base-to-assistant
+            learn: ""
+          - post: ai-ground-up-4-frontier-models
+            learn: ""
+      - name: "Using models well"
+        steps:
+          - post: ai-ground-up-5-using-models-well
+            learn: ""
+          - post: ai-in-practice-3-tokens-and-tokenomics
+            learn: ""
+          - post: ollama-vs-colibri-beginners-guide
+            learn: ""
+          - post: can-a-local-model-write-my-blog
+            learn: ""
+      - name: "Building with models"
+        steps:
+          - post: ai-in-practice-1-choosing-a-framework
+            learn: ""
+          - post: ai-in-practice-4-tools-and-agents
+            learn: ""
+          - post: ai-in-practice-5-mcp
+            learn: ""
+      - name: "Checking what a model wrote"
+        steps:
+          - post: colibri-writes-a-network-scanner
+            learn: ""
+          - post: testing-ai-code-1-read-before-you-run
+            learn: ""
+          - post: testing-ai-code-2-installs-but-tests-fail
+            learn: ""
+          - post: testing-ai-code-3-one-fix-from-disaster
+            learn: ""
+          - post: testing-ai-code-4-web-ui-front-door
+            learn: ""

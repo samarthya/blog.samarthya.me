@@ -1,0 +1,38 @@
+{{/* One learning path (pages from content/paths/_content.gotmpl): banner, who it's for, then numbered steps by stage. */}}
+{{ define "main" }}
+  {{ $path := dict }}
+  {{ range hugo.Data.paths.paths }}{{ if eq .id $.Params.path_id }}{{ $path = . }}{{ end }}{{ end }}
+  {{ $r := partial "functions/path-stages.html" $path }}
+  <header class="topic-banner path-banner" style="--from: {{ $path.from }}; --to: {{ $path.to }}">
+    <span class="topic-glyph" aria-hidden="true">{{ $path.glyph }}</span>
+    <p class="topic-kicker"><a href="{{ "paths/" | relURL }}">Learning paths</a></p>
+    <h1>{{ .Title }}</h1>
+    <p>{{ $path.summary }}</p>
+    <p class="path-stats">{{ $r.steps }} posts · about {{ $r.minutes }} min of reading{{ with $r.pending }} · {{ . }} more on the way{{ end }}</p>
+  </header>
+  {{ with $path.for }}<p class="path-for"><strong>Who it's for:</strong> {{ . }}</p>{{ end }}
+  {{ $n := 0 }}
+  {{ range $i, $stage := $r.stages }}
+    <section class="path-stage">
+      <h2><span class="path-stage-no">Stage {{ add $i 1 }}</span> {{ $stage.name }}</h2>
+      <ol class="path-steps">
+        {{ range $stage.steps }}
+          {{ $n = add $n 1 }}
+          <li class="path-step" value="{{ $n }}">
+            <span class="path-step-no" aria-hidden="true">{{ $n }}</span>
+            <div>
+              <h3><a href="{{ .page.RelPermalink }}">{{ .page.Title }}</a></h3>
+              {{ with .learn }}<p>{{ . }}</p>{{ end }}
+              <p class="path-meta">{{ .page.ReadingTime }} min{{ with .tip }} · <span class="path-tip">{{ . }}</span>{{ end }}</p>
+            </div>
+          </li>
+        {{ end }}
+      </ol>
+    </section>
+  {{ end }}
+  {{ with $r.pending }}<p class="path-more">This path grows as the series is published: {{ . }} more {{ cond (eq . 1) "post is" "posts are" }} on the way.</p>{{ end }}
+  {{ with $path.see_also }}
+    {{ with site.GetPage (printf "/posts/%s" .post) }}<p class="path-more">{{ $path.see_also.text }} <a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}
+  {{ end }}
+  <p class="path-more"><a href="{{ "paths/" | relURL }}">All learning paths</a></p>
+{{ end }}

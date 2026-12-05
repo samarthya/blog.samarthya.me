@@ -14,6 +14,12 @@
   weight = 20
 
 [[main]]
+  name = "Paths"
+  pre = "graduation-cap"
+  pageRef = "paths"
+  weight = 25
+
+[[main]]
   name = "Topics"
   pre = "tag"
   pageRef = "topics"
@@ -72,6 +78,13 @@
   pre = "fire"
   pageRef = "daily"
   weight = 20
+  params = { group = "read" }
+
+[[footer]]
+  name = "Paths"
+  pre = "graduation-cap"
+  pageRef = "paths"
+  weight = 25
   params = { group = "read" }
 
 [[footer]]

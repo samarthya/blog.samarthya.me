@@ -861,3 +861,37 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible, summary:focus-v
 }
 .dark .stt { background: rgb(var(--color-primary-600)); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .08); }
 @media (prefers-reduced-motion: reduce) { .stt, .stt svg { transition: none; } .stt:hover, .stt:hover svg { transform: none; } }
+
+/* ---------- Learning paths (/paths/, layouts/paths/) ----------
+   Banners and cards reuse .topic-banner (gradient, contrast-checked white text). */
+.path-stats { margin-top: .6rem !important; font-size: .9rem; font-weight: 600; }
+.path-cards { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .path-cards { grid-template-columns: 1fr 1fr; } }
+.path-card { display: block; margin: 0; text-decoration: none; transition: transform .15s, box-shadow .15s; }
+.path-card:hover, .path-card:focus-visible { transform: translateY(-3px); box-shadow: 0 14px 30px -14px var(--to); }
+.path-card h2 { margin: 0 0 .4rem; font-size: 1.6rem; font-weight: 800; color: #fff; }
+.path-card-stages { margin: .9rem 0 0; padding-left: 1.2rem; font-size: .9rem; opacity: .92; }
+.path-card-stages li { margin: .1rem 0; }
+.path-for { margin: 0 0 2rem; padding: .9rem 1.1rem; border-radius: 12px;
+  background: rgba(var(--color-primary-500), .08); border: 1px solid rgba(var(--color-primary-500), .25); }
+.path-stage { margin: 0 0 2.25rem; }
+.path-stage h2 { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 800; }
+.path-stage-no { display: block; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
+  color: rgb(var(--color-primary-600)); }
+.dark .path-stage-no { color: rgb(var(--color-primary-400)); }
+.path-steps { list-style: none; margin: 0; padding: 0; border-left: 2px solid rgb(var(--color-neutral-300)); }
+.dark .path-steps { border-color: rgb(var(--color-neutral-600)); }
+.path-step { position: relative; display: flex; gap: 1rem; margin: 0 0 1.1rem; padding-left: 1.4rem; }
+.path-step-no { position: absolute; left: -1rem; top: .1rem; display: grid; place-items: center; width: 2rem; height: 2rem;
+  border-radius: 999px; font-size: .85rem; font-weight: 800; color: #fff; background: rgb(var(--color-primary-700)); }
+.path-step h3 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.path-step h3 a { text-decoration: none; }
+.path-step h3 a:hover { text-decoration: underline; }
+.path-step p { margin: .2rem 0 0; color: rgb(var(--color-neutral-700)); }
+.dark .path-step p { color: rgb(var(--color-neutral-300)); }
+.path-meta { font-size: .85rem; color: rgb(var(--color-neutral-500)) !important; }
+.path-tip { font-style: italic; }
+.path-more { margin-top: 1rem; color: rgb(var(--color-neutral-600)); }
+.dark .path-more { color: rgb(var(--color-neutral-400)); }
+.path-banner h1 { line-height: 1.1; margin-bottom: .5rem; }
+.path-more a { text-decoration: underline; text-underline-offset: 3px; }

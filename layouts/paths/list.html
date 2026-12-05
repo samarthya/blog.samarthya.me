@@ -1,0 +1,20 @@
+{{/* /paths/: every learning path as a card with its stages. */}}
+{{ define "main" }}
+  <header class="mb-8">
+    <h1 class="text-4xl font-extrabold">{{ .Title }}</h1>
+    {{ with .Description }}<p class="mt-2 text-neutral-500 dark:text-neutral-400">{{ . }}</p>{{ end }}
+  </header>
+  <section class="path-cards">
+    {{ range hugo.Data.paths.paths }}
+      {{ $r := partial "functions/path-stages.html" . }}
+      {{ $page := site.GetPage (printf "/paths/%s" .id) }}
+      <a class="path-card topic-banner" href="{{ $page.RelPermalink }}" style="--from: {{ .from }}; --to: {{ .to }}">
+        <span class="topic-glyph" aria-hidden="true">{{ .glyph }}</span>
+        <h2>{{ .title }}</h2>
+        <p>{{ .summary }}</p>
+        <ol class="path-card-stages">{{ range $r.stages }}<li>{{ .name }}</li>{{ end }}</ol>
+        <p class="path-stats">{{ $r.steps }} posts · about {{ $r.minutes }} min{{ with $r.pending }} · {{ . }} more on the way{{ end }}</p>
+      </a>
+    {{ end }}
+  </section>
+{{ end }}

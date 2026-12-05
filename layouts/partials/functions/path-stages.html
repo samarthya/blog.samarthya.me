@@ -1,0 +1,24 @@
+{{/* Resolve one learning path (an entry of data/paths.yaml) to its published posts.
+   Returns dict: stages (slice of dict name, steps), steps (count), minutes (total reading time), pending (drafts left out).
+   A step whose post is missing fails the build, unless it is marked `soon: true` (a draft not yet published). */}}
+{{ $stages := slice }}
+{{ $count := 0 }}
+{{ $minutes := 0 }}
+{{ $pending := 0 }}
+{{ range $stage := .stages }}
+  {{ $steps := slice }}
+  {{ range $stage.steps }}
+    {{ $p := site.GetPage (printf "/posts/%s" .post) }}
+    {{ if $p }}
+      {{ $steps = $steps | append (dict "page" $p "learn" (.learn | default $p.Description) "tip" .tip) }}
+      {{ $count = add $count 1 }}
+      {{ $minutes = add $minutes $p.ReadingTime }}
+    {{ else if .soon }}
+      {{ $pending = add $pending 1 }}
+    {{ else }}
+      {{ errorf "data/paths.yaml: no post %q (a typo, or a draft that needs soon: true)" .post }}
+    {{ end }}
+  {{ end }}
+  {{ with $steps }}{{ $stages = $stages | append (dict "name" $stage.name "steps" .) }}{{ end }}
+{{ end }}
+{{ return dict "stages" $stages "steps" $count "minutes" $minutes "pending" $pending }}

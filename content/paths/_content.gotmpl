@@ -1,0 +1,13 @@
+{{/* Content adapter: one page per learning path in data/paths.yaml (/paths/<id>/).
+   The steps are resolved at render time (layouts/paths/single.html), so a typo in a post name fails the build.
+   build.list = "local" keeps these pages out of the main RSS feed and sitemap, like the topic pages. */}}
+{{ range hugo.Data.paths.paths }}
+  {{ $.AddPage (dict
+    "path" .id
+    "title" .title
+    "kind" "page"
+    "build" (dict "list" "local" "render" "always")
+    "params" (dict "path_id" .id "description" .summary "showDate" false "showReadingTime" false "showTableOfContents" false "showAuthor" false)
+    "content" (dict "mediaType" "text/markdown" "value" "")
+  ) }}
+{{ end }}
