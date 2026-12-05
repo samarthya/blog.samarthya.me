@@ -116,7 +116,7 @@ def antivirus():
     slug = "my-antivirus-answered-for-github"
     b = backdrop([(860, 330, 230, RED, .2), (300, 560, 170, TEAL, .2), (1120, 90, 130, VIOLET, .2)])
     b += kicker("A MEASUREMENT STORY") + big(["My antivirus", "answered for GitHub"], "My test said GitHub was quantum-ready. It wasn't GitHub talking.")
-    # laptop -> shield (in the middle) -> server
+    # machine -> shield (in the middle) -> server
     b += f'<rect x="600" y="300" width="140" height="92" rx="10" fill="#0f172a" stroke="{CYAN}" stroke-width="3"/>'
     b += f'<rect x="580" y="392" width="180" height="12" rx="6" fill="{CYAN}" fill-opacity=".7"/>' + t(670, 352, "my test", 15, CYAN, 700, "middle", mono=True)
     b += (f'<g filter="url(#glow)"><path d="M850 270 L910 292 V350 C910 392 882 418 850 432 C818 418 790 392 790 350 V292 Z" '
@@ -130,7 +130,7 @@ def antivirus():
     b += pill(620, 430, "X25519MLKEM768 ✓", GREEN, w=170) + t(705, 490, "what my test saw", 14, SOFT, 400, "middle")
     b += pill(960, 486, "hidden leg", RED, w=130)
     b += t(850, 560, "two connections, and I could only see the first", 16, SOFT, 400, "middle")
-    banner_alt = ("A laptop running my test connects to an amber shield with a question mark, the antivirus in the middle, "
+    banner_alt = ("A machine running my test connects to an amber shield with a question mark, the antivirus in the middle, "
                   "which opens its own hidden connection to GitHub's servers. My test saw X25519MLKEM768; the leg to "
                   "GitHub was hidden.")
 
@@ -145,7 +145,7 @@ def antivirus():
     def box(x, y, w, lab, sub, col):
         return (f'<rect x="{x}" y="{y}" width="{w}" height="76" rx="12" fill="{col}" fill-opacity=".14" stroke="{col}"/>'
                 + t(x + w / 2, y + 32, lab, 17, INK, 800, "middle") + t(x + w / 2, y + 56, sub, 13, SOFT, 400, "middle"))
-    o += box(84, 252, 200, "my program", "Go, Windows roots", CYAN)
+    o += box(84, 252, 200, "local program", "Go, Windows roots", CYAN)
     o += box(470, 252, 220, "antivirus", "own root certificate", AMBER)
     o += box(876, 252, 220, "github.com", "real server", GREEN)
     o += flowline("M288 290 C360 290 400 290 466 290", CYAN, 3, glow=False) + t(377, 278, "X25519MLKEM768", 13, GREEN, 700, "middle", mono=True)

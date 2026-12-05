@@ -1,7 +1,7 @@
 ---
 title: "The locks I use without noticing"
 date: 2026-12-04T22:20:00-05:00
-lastmod: 2026-12-05T08:45:00-05:00
+lastmod: 2026-12-05T11:15:00-05:00
 description: "I type gh commands all day without thinking about the security underneath. So I followed one command onto the wire and decoded what I found: key exchange, signatures, AES and hashes, what each one does in plain words, and how mTLS adds one more signature."
 categories: ["technical"]
 tags: ["security", "learning", "pqc", "tls"]
@@ -85,7 +85,7 @@ GCM standard says that rule "is almost as important as the secrecy of the key"
 counter. The other modes, and every other name in this series, are on
 [one cheat sheet]({{< relref "/posts/crypto-words-cheat-sheet" >}}).
 
-It has one big problem. How did GitHub and my laptop get the same key, when they've never met and every packet
+It has one big problem. How did GitHub and my machine get the same key, when they've never met and every packet
 between them crosses networks I don't control?
 
 ## `Peer Temp Key: X25519`: agreeing a key in public
@@ -150,7 +150,7 @@ series that matters for one reason: mTLS doubles the signatures, and every one o
 ## A surprise: who signed GitHub's certificate?
 
 The first time I ran that `openssl` command, on Windows, the chain didn't end at Sectigo. The issuer was the
-antivirus on my laptop. As far as I can tell, it inspects encrypted traffic by ending my connection itself, opening
+antivirus on my machine. As far as I can tell, it inspects encrypted traffic by ending my connection itself, opening
 its own to GitHub, and handing me a certificate it signed with a root it had installed in Windows' list of trusted
 roots. OpenSSL, which keeps its own list, noticed: "unable to verify the first certificate". A small Go program, which
 uses the Windows list, accepted the same certificate without a word.

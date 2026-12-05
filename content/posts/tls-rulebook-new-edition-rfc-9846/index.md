@@ -1,6 +1,7 @@
 ---
 title: "The padlock's new rulebook"
 date: 2026-12-05T00:27:00-05:00
+lastmod: 2026-12-05T11:15:00-05:00
 description: "In July 2026 the standard behind every HTTPS connection was rewritten as RFC 9846, and the version number didn't change. What an RFC is, what the new edition changes in plain words, and why a 'minor update' still matters."
 categories: ["technical"]
 tags: ["security", "learning", "tls"]
@@ -17,7 +18,7 @@ and that was the point.
 
 ## What's an RFC?
 
-The internet runs on agreements. When my laptop talks to a website, both sides follow the same written rules, or the
+The internet runs on agreements. When my machine talks to a website, both sides follow the same written rules, or the
 conversation falls apart. Those rules are published as numbered documents called **RFCs**. You don't edit an old one in
 place: a new RFC with a new number is published, and the old page gets a banner saying "This RFC is now obsolete".
 That's exactly what happened to TLS 1.3 this year.

@@ -1,8 +1,8 @@
 ---
 title: "My antivirus answered for GitHub"
 date: 2026-12-04T23:27:00-05:00
-lastmod: 2026-12-05T10:30:00-05:00
-description: "A 20-line Go program told me GitHub used post-quantum key exchange. It didn't. The answer came from the antivirus on my own laptop, which quietly sits in the middle of every HTTPS connection. How I found out, what HTTPS interception is, and how I check a connection now."
+lastmod: 2026-12-05T11:15:00-05:00
+description: "A 20-line Go program told me GitHub used post-quantum key exchange. It didn't. The answer came from the antivirus on my own machine, which quietly sits in the middle of every HTTPS connection. How I found out, what HTTPS interception is, and how I check a connection now."
 categories: ["technical"]
 tags: ["security", "learning", "pqc", "golang", "tls"]
 featureimage: "feature.png"
@@ -12,10 +12,10 @@ draft: false
 {{< lead >}}
 I wrote a small program to check whether GitHub already uses post-quantum key exchange. It said yes. I was about to
 write that down as a fact when a different tool gave me a different answer, and the reason was sitting on my own
-laptop.
+machine.
 {{< /lead >}}
 
-![Two views of the same connection. Windows: my program talks to the antivirus on my laptop, which presents a certificate signed by its own root and negotiates X25519MLKEM768; the antivirus then opens its own connection to GitHub, which my program cannot see. Linux: a direct connection to GitHub, certificate from Sectigo, key exchange X25519; when only X25519MLKEM768 is offered, GitHub refuses the handshake.](overview.svg "Two connections, one of them hidden")
+![Two views of the same connection. Windows: a local program talks to the antivirus on the same machine, which presents a certificate signed by its own root and negotiates X25519MLKEM768; the antivirus then opens its own connection to GitHub, which my program cannot see. Linux: a direct connection to GitHub, certificate from Sectigo, key exchange X25519; when only X25519MLKEM768 is offered, GitHub refuses the handshake.](overview.svg "Two connections, one of them hidden")
 
 ## A result that looked too good
 
@@ -78,7 +78,7 @@ for host in sys.argv[1:]:
 
 Both versions are in [samarthya/git-pqc](https://github.com/samarthya/git-pqc) on GitHub, ready to run.
 
-My first version printed only the group, and on my Windows laptop it said:
+My first version printed only the group, and on my Windows machine it said:
 
 ```text
 github.com       X25519MLKEM768
@@ -90,8 +90,8 @@ later". It was exactly the answer I hoped for, which should have been the first 
 
 ## The thread I pulled
 
-The second warning came from OpenSSL. Asked about the same connection on the same laptop, it named a certificate
-issuer I didn't expect: not GitHub's certificate authority, but the antivirus on my laptop. And it complained:
+The second warning came from OpenSSL. Asked about the same connection on the same machine, it named a certificate
+issuer I didn't expect: not GitHub's certificate authority, but the antivirus on my machine. And it complained:
 "unable to verify the first certificate". So I added the issuer to my program (the version above), and there it
 was again:
 
@@ -101,7 +101,7 @@ www.google.com   X25519MLKEM768  issuer: <the antivirus root>
 ```
 
 Go hadn't complained because it uses Windows' list of trusted roots, and the antivirus had added its own root to that
-list. Later I ran the Python version on the same laptop, and it accepted the certificate too and printed the same two
+list. Later I ran the Python version on the same machine, and it accepted the certificate too and printed the same two
 lines. The `openssl` command keeps its own list, so it was the only one to notice.
 
 ## What's actually happening: HTTPS interception
@@ -113,7 +113,7 @@ the connection". To avoid browser warnings, they "install trusted certificates o
 
 So there are two connections, not one:
 
-1. **My program to the antivirus**, on my own laptop. This is the one my program measured: the antivirus's
+1. **Local program to the antivirus**, both on the same machine. This is the one my program measured: the antivirus's
    certificate, and the key exchange the antivirus chose to offer me.
 2. **The antivirus to GitHub**, across the internet. This is the one that matters, and I can't see it. CISA puts it
    plainly: "The client can only verify the connection between itself and the HTTPS interception product."
@@ -161,7 +161,7 @@ I nearly published a wrong fact, and the way I nearly did it is worth more than 
 
 1. **Look at the issuer, not just the result.** If the certificate wasn't issued by the site's real certificate
    authority, I'm measuring something in between.
-2. **Measure from two places.** My laptop and a clean environment (a Linux VM, a CI runner, a cloud shell). If they
+2. **Measure from two places.** My machine and a clean environment (a Linux VM, a CI runner, a cloud shell). If they
    disagree, the difference is the story.
 3. **Force the question.** Offering only the group I care about (`-groups X25519MLKEM768`) turns "what did we end up
    with?" into a yes-or-no answer from the server. In Python that's `ctx.set_groups("X25519MLKEM768")`, and it
@@ -182,7 +182,7 @@ I nearly published a wrong fact, and the way I nearly did it is worth more than 
 
 ## Takeaways
 
-- My Windows laptop's antivirus answered every HTTPS connection itself, so my test only ever saw its own connection to
+- The antivirus on my Windows machine answered every HTTPS connection itself, so my test only ever saw its own connection to
   the antivirus, never the one to GitHub.
 - Through it, GitHub looked post-quantum-ready; directly, on 4 December 2026, it refused X25519MLKEM768.
 - HTTPS interception creates two connections; you can only see the first, and the second is the one that crosses the
