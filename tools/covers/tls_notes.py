@@ -166,7 +166,7 @@ def antivirus():
 def cheatsheet():
     slug = "crypto-words-cheat-sheet"
     b = backdrop([(880, 330, 230, VIOLET, .2), (300, 560, 170, TEAL, .2), (1120, 90, 130, CYAN, .18)])
-    b += kicker("A REFRESHER") + big(["The crypto words", "I kept looking up"], "One sheet for the names in my TLS and quantum posts.")
+    b += kicker("A REFRESHER") + big(["My cryptography", "cheat sheet"], "One sheet for the names in my TLS and quantum posts.")
     # three fanned index cards with real names on them
     cards = [(-6, 610, 250, AMBER, ["AES-128-GCM", "SHA-384", "HKDF"]),
              (0, 802, 222, TEAL, ["X25519", "ECDSA P-256", "Ed25519"]),
