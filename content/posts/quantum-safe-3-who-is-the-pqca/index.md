@@ -1,6 +1,7 @@
 ---
 title: "Who's already working on it?"
 date: 2026-12-05T13:40:00-05:00
+lastmod: 2026-12-05T14:39:00-05:00
 description: "The Post-Quantum Cryptography Alliance is a Linux Foundation group that ships open-source PQC code: Open Quantum Safe, PQ Code Package and CBOMkit. Its advice in December 2026 fits in four steps: inventory, abstract, go hybrid, test the alternatives."
 categories: ["technical"]
 tags: ["security", "learning", "ssdlc", "pqc"]
@@ -126,6 +127,10 @@ find the crypto (CBOM), understand what the finding means, then fix the code so 
 | **Crypto agility** | Being able to swap an algorithm by configuration instead of a rewrite |
 | **Hybrid** | A classical and a post-quantum algorithm used together; safe if either holds |
 | **Structured / unstructured lattice** | The maths under ML-KEM and ML-DSA (structured, "module" lattices) versus plain LWE (unstructured), used by FrodoKEM |
+
+<!-- series-next -->
+**Next in this series:** [Where is my crypto?]({{< relref "/posts/quantum-safe-4-where-is-my-crypto" >}})
+<!-- /series-next -->
 
 ## Takeaways
 

@@ -44,7 +44,7 @@ paths:
           - post: quantum-safe-3-who-is-the-pqca
             learn: "Who the PQCA is, what it builds, and its four-step advice."
           - post: quantum-safe-4-where-is-my-crypto
-            soon: true
+            learn: "What a CBOM records, where its data comes from, and how to read one."
           - post: quantum-safe-5-what-broke-with-cbomkit
             soon: true
           - post: quantum-safe-6-how-i-am-getting-ready
