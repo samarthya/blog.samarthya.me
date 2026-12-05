@@ -1,6 +1,7 @@
 ---
 title: "Saved today, read tomorrow"
 date: 2026-12-05T01:27:00-05:00
+lastmod: 2026-12-05T12:39:00-05:00
 description: "In 1943 the US Army began saving Soviet telegrams it couldn't read, and read some of them years later. The same patience now threatens the locks the internet has used since 1977, and that is why everyone suddenly talks about being 'quantum-safe'."
 categories: ["technical"]
 tags: ["security", "learning", "ssdlc", "pqc"]
@@ -157,6 +158,10 @@ ones work with my own hands. That's where the next post starts.
 | **Quantum-safe / post-quantum** | Cryptography that still holds against a CRQC, running on ordinary computers |
 | **FIPS 203 / 204 / 205** | The three post-quantum standards: ML-KEM (agree a key), ML-DSA (sign), SLH-DSA (backup signing) |
 | **Crypto agility** | Being able to change an algorithm by configuration instead of a rewrite |
+
+<!-- series-next -->
+**Next in this series:** [Holding the new locks in my hand]({{< relref "/posts/quantum-safe-2-holding-the-new-locks" >}})
+<!-- /series-next -->
 
 ## Takeaways
 

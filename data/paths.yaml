@@ -38,7 +38,7 @@ paths:
           - post: quantum-safe-1-why-i-started-worrying
             learn: "Harvest now, decrypt later: why messages sent today are already at risk, and what quantum-safe means."
           - post: quantum-safe-2-holding-the-new-locks
-            soon: true
+            learn: "The new locks in action: ML-KEM agreeing a key in Go, all three signing in OpenSSL."
       - name: "Getting ready"
         steps:
           - post: quantum-safe-3-who-is-the-pqca
