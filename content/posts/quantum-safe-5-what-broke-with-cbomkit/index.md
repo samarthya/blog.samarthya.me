@@ -1,6 +1,7 @@
 ---
 title: "What broke when I scanned a repo"
 date: 2026-12-05T15:40:00-05:00
+lastmod: 2026-12-05T16:39:00-05:00
 description: "I ran CBOMkit on PyJWT, a popular Python JWT library with 14 signing algorithms. Five problems before the first CBOM, then a source scan that found one algorithm, a file scan full of test keys, and a policy that called ECDSA keys neither safe nor unsafe. What each problem was, why, and the fix."
 categories: ["technical"]
 tags: ["security", "learning", "ssdlc", "pqc", "python"]
@@ -221,6 +222,10 @@ for keys.
 | **OPA / Rego** | Open Policy Agent and its policy language; CBOMkit's "quantum-safe" check is written in it |
 | **Trust store** | The list of root certificates a program trusts for TLS; the JVM keeps its own |
 | **GitHub Packages** | GitHub's package registry; reading from it needs a token even for public packages |
+
+<!-- series-next -->
+**Next in this series:** [So how am I getting ready?]({{< relref "/posts/quantum-safe-6-how-i-am-getting-ready" >}})
+<!-- /series-next -->
 
 ## Takeaways
 

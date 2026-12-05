@@ -48,7 +48,7 @@ paths:
           - post: quantum-safe-5-what-broke-with-cbomkit
             learn: "What CBOMkit found on a real repo, and the five problems before it ran."
           - post: quantum-safe-6-how-i-am-getting-ready
-            soon: true
+            learn: "A plan in phases: CBOM in CI, hybrid TLS, swappable algorithms, giving back."
 
   - id: llms
     title: "Understanding LLMs"
