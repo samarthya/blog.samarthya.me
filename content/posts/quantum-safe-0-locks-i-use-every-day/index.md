@@ -1,7 +1,7 @@
 ---
 title: "The locks I use every day without noticing"
 date: 2026-12-04T22:20:00-05:00
-lastmod: 2026-12-05T01:27:00-05:00
+lastmod: 2026-12-05T08:45:00-05:00
 description: "I type gh commands all day without thinking about the security underneath. So I followed one command onto the wire and decoded what I found: key exchange, signatures, AES and hashes, what each one does in plain words, and how mTLS adds one more signature."
 categories: ["technical"]
 tags: ["security", "learning", "pqc"]
@@ -82,7 +82,8 @@ AES on its own only scrambles one 128-bit block at a time; a *mode* says how to 
 seals in one step. Its one strict rule: never use the same number (the IV, or nonce) twice with the same key. NIST's
 GCM standard says that rule "is almost as important as the secrecy of the key"
 ([SP 800-38D](https://doi.org/10.6028/NIST.SP.800-38D)), and TLS 1.3 builds a fresh one for every record from a
-counter.
+counter. The other modes, and every other name in this series, are on
+[one cheat sheet]({{< relref "/posts/crypto-words-cheat-sheet" >}}).
 
 It has one big problem. How did GitHub and my laptop get the same key, when they've never met and every packet
 between them crosses networks I don't control?
