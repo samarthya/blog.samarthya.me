@@ -1,6 +1,7 @@
 ---
 title: "Where is my crypto?"
 date: 2026-12-05T14:39:00-05:00
+lastmod: 2026-12-05T15:40:00-05:00
 description: "A CBOM lists the cryptography in a piece of software: algorithms, keys, certificates, protocols, and where each one was found. Where the data comes from (code, files, dependencies, the network), what the CycloneDX 1.6 fields mean, and a short script that turns one into something readable."
 categories: ["technical"]
 tags: ["security", "learning", "ssdlc", "pqc"]
@@ -175,6 +176,10 @@ the one inside Ed25519, which is correct.) Five public-key algorithms to plan fo
 | **`bom-ref`** | A component's ID inside the file; other entries point at it |
 | **Evidence / occurrence** | Where an asset was found: file, line, and the call that gave it away |
 | **SAST / SCA / DAST** | Static analysis of code, software composition analysis of dependencies, dynamic testing of a running system |
+
+<!-- series-next -->
+**Next in this series:** [What broke when I scanned a repo]({{< relref "/posts/quantum-safe-5-what-broke-with-cbomkit" >}})
+<!-- /series-next -->
 
 ## Takeaways
 

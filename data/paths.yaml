@@ -46,7 +46,7 @@ paths:
           - post: quantum-safe-4-where-is-my-crypto
             learn: "What a CBOM records, where its data comes from, and how to read one."
           - post: quantum-safe-5-what-broke-with-cbomkit
-            soon: true
+            learn: "What CBOMkit found on a real repo, and the five problems before it ran."
           - post: quantum-safe-6-how-i-am-getting-ready
             soon: true
 
