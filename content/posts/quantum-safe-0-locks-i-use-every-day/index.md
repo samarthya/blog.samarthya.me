@@ -1,7 +1,7 @@
 ---
 title: "The locks I use every day without noticing"
 date: 2026-12-04T22:20:00-05:00
-lastmod: 2026-12-04T23:27:00-05:00
+lastmod: 2026-12-05T01:27:00-05:00
 description: "I type gh commands all day without thinking about the security underneath. So I followed one command onto the wire and decoded what I found: key exchange, signatures, AES and hashes, what each one does in plain words, and how mTLS adds one more signature."
 categories: ["technical"]
 tags: ["security", "learning", "pqc"]
@@ -178,6 +178,10 @@ that puzzle called the discrete logarithm. The next post is about why those puzz
 | **Hash** | A short fixed-size fingerprint of any data (SHA-256) |
 | **HMAC** | A hash mixed with a shared secret, to prove who sent a message |
 | **mTLS** | Mutual TLS: the client also presents a certificate and signs the handshake |
+
+<!-- series-next -->
+**Next in this series:** [Why I started worrying about a computer that doesn't exist yet]({{< relref "/posts/quantum-safe-1-why-i-started-worrying" >}})
+<!-- /series-next -->
 
 ## Takeaways
 

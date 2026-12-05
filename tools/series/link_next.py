@@ -41,7 +41,7 @@ def main(bundle):
     if not (series and order and date):
         raise SystemExit(f"{new_md}: needs series, series_order and date")
     want = int(order) - 1
-    if want < 1:
+    if want < 0:
         print("first part of the series, nothing to link")
         return
 
