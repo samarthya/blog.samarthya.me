@@ -158,7 +158,7 @@ uses the Windows list, accepted the same certificate without a word.
 Nothing was broken, but it taught me two things: the seal is only as good as the list of roots you trust, and when
 you measure a connection, make sure you're measuring the one you think you are. (The output above is from Linux,
 where the real chain shows.) The whole story, and what GitHub really negotiates, is in
-[My test said GitHub was quantum-ready]({{< relref "/posts/my-antivirus-answered-for-github" >}}).
+[My antivirus answered for GitHub]({{< relref "/posts/my-antivirus-answered-for-github" >}}).
 
 ## The one split that matters
 

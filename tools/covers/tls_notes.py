@@ -115,7 +115,7 @@ def rfc():
 def antivirus():
     slug = "my-antivirus-answered-for-github"
     b = backdrop([(860, 330, 230, RED, .2), (300, 560, 170, TEAL, .2), (1120, 90, 130, VIOLET, .2)])
-    b += kicker("A MEASUREMENT STORY") + big(["My test said GitHub", "was quantum-ready."], "It was my antivirus answering.")
+    b += kicker("A MEASUREMENT STORY") + big(["My antivirus", "answered for GitHub"], "My test said GitHub was quantum-ready. It wasn't GitHub talking.")
     # laptop -> shield (in the middle) -> server
     b += f'<rect x="600" y="300" width="140" height="92" rx="10" fill="#0f172a" stroke="{CYAN}" stroke-width="3"/>'
     b += f'<rect x="580" y="392" width="180" height="12" rx="6" fill="{CYAN}" fill-opacity=".7"/>' + t(670, 352, "my test", 15, CYAN, 700, "middle", mono=True)
