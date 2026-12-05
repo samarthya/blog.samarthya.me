@@ -16,7 +16,7 @@ was, which curve `prime256v1` is, or how big a SHA-384 is. This page is those ta
 ![A one-page cheat sheet in five panels. The three jobs: agree a key, prove who's talking, encrypt the data, with hashes throughout. AES modes: ECB repeats patterns, CBC chains blocks, CTR uses a counter, GCM adds a tag; never reuse an IV with the same key. Reading TLS_AES_128_GCM_SHA256: protocol, cipher and key size, mode, hash for HKDF. Hashes: SHA-256, SHA-384, SHA-512 sizes. New locks: ML-KEM, ML-DSA, SLH-DSA.](overview.svg "The tabs I kept open, on one page")
 
 It's a refresher, not a course: one line per word, and the standard it comes from. The story behind most of these
-starts in [The locks I use every day without noticing]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}).
+starts in [The locks I use without noticing]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}).
 
 ## The three jobs
 

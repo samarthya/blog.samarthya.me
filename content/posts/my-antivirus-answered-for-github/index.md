@@ -18,7 +18,7 @@ laptop.
 
 ## A result that looked too good
 
-While writing about [the locks I use every day]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}) I
+While writing about [the locks I use without noticing]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}) I
 wanted one line of evidence: which key exchange does a real site use today? Go makes that easy. Since Go 1.25 a
 connection reports the key-exchange group it used, and Python can do the same since 3.15, so this is the whole
 program in either:
