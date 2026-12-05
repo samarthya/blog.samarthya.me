@@ -72,8 +72,8 @@ TLS 1.3" that replaced the original RFC 8446 and kept the version number.
 
 ## `Cipher is TLS_AES_128_GCM_SHA256`: the shared key
 
-The simplest lock is a house key cut twice: you keep one copy, I keep the other, and either of us can lock or unlock
-the box. This is **symmetric** or *shared-key* encryption, and its workhorse is **AES**. It's fast, so it carries the
+The simplest lock is a house key cut twice: GitHub keeps one copy, I keep the other, and either of us can lock or
+unlock the box. This is **symmetric** or *shared-key* encryption, and its workhorse is **AES**. It's fast, so it carries the
 actual data. The name on that line says AES, with a 128-bit key, in GCM mode, which also checks that nothing was
 altered, plus **SHA-256**, a hash we'll meet below.
 
