@@ -30,6 +30,9 @@ paths:
           - post: handshake
             learn: "Two real TLS 1.3 handshakes, captured and read field by field, including a HelloRetryRequest."
             tip: "Hands-on: the December 2026 update at the end."
+          - post: every-packet-of-one-https-request
+            learn: "One HTTPS request packet by packet, DNS to goodbye, and where TLS sits among the layers."
+            tip: "Hands-on: the commands are explained in Reading the wire with tshark."
           - post: my-antivirus-answered-for-github
             learn: "Why a measurement can be wrong without any error, and how to check who you are really talking to."
             tip: "Hands-on: the checker is on GitHub, in Go and Python."

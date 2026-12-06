@@ -7,7 +7,7 @@ categories: ["technical"]
 tags: ["handshake", "security", "ssl"]
 aliases: ["/wps/2023/02/22/handshake/"]
 recovered: "Internet Archive snapshot 2026-05-17"
-lastmod: 2026-12-05T13:30:00-05:00
+lastmod: 2026-12-05T19:45:00-05:00
 ---
 
 {{< alert "circle-info" >}}
@@ -39,6 +39,9 @@ Once the SSL/TLS handshake is complete, the client and server can begin to excha
 In 2023 I described the handshake from a diagram. This time I recorded two real ones and read them field by field.
 It is the clearest way I have found to see where the asymmetric part of TLS ends and the symmetric part takes over.
 (If those two words are fuzzy, the [update to my SSL/TLS post]({{< relref "/posts/ssl-tls" >}}) explains them.)
+To see the whole request around the handshake, from the DNS lookup to the goodbye, read
+[Every packet for my HTTPS request]({{< relref "/posts/every-packet-of-one-https-request" >}}); the tshark flags
+are explained in [Reading the wire with tshark]({{< relref "/posts/reading-the-wire-with-tshark" >}}).
 
 ### How I captured them
 

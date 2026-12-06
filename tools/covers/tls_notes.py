@@ -1,7 +1,7 @@
 """Banners (banner.svg -> feature.png) and body diagrams (overview.svg) for standalone TLS posts:
-the RFC 9846 "new edition" post, the antivirus interception story and the crypto cheat sheet.
+the RFC 9846 "new edition" post, the antivirus interception story, the crypto cheat sheet, the packet capture post and the tshark quick start.
 
-Run from the repo root:  python tools/covers/tls_notes.py [preview-dir] [rfc|antivirus|cheatsheet ...]
+Run from the repo root:  python tools/covers/tls_notes.py [preview-dir] [rfc|antivirus|cheatsheet|packets|tshark ...]
 """
 import pathlib
 import subprocess
@@ -226,7 +226,125 @@ def cheatsheet():
     write(slug, banner_alt, b, o)
 
 
+# ---------- every packet of one HTTPS request ----------
+def packets():
+    slug = "every-packet-of-one-https-request"
+    b = backdrop([(880, 360, 240, CYAN, .2), (300, 560, 170, VIOLET, .2), (1120, 90, 130, AMBER, .16)])
+    b += kicker("ONE REQUEST, EVERY LAYER") + big(["Every packet for", "my HTTPS request"], "32 packets and 167 ms, from DNS to goodbye.")
+    # the packet as nested envelopes: Ethernet > IPv4 > TCP > TLS > HTTP
+    layers = [("ETHERNET", SOFT, "Hyper-V virtual NIC"), ("IPv4", CYAN, "to 140.82.113.4"), ("TCP", VIOLET, "port 443"),
+              ("TLS 1.3", GREEN, "AES-128-GCM"), ("HTTP/2", AMBER, "")]
+    x, y, w, h = 640, 196, 500, 380
+    for i, (name, col, note) in enumerate(layers):
+        glow = ' filter="url(#glow)"' if i == 4 else ""
+        b += (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="16" fill="{col}" fill-opacity=".07" stroke="{col}" '
+              f'stroke-width="2.5"{glow}/>')
+        if i < 4:
+            b += t(x + 18, y + 30, name, 15, col, 800, ls=2) + t(x + w - 18, y + 30, note, 14, SOFT, 500, "end")
+        x, y, w, h = x + 26, y + 46, w - 52, h - 66
+    b += t(x - 26 + (w + 52) / 2, y - 46 + 52, "HEAD /  →  200 OK", 22, AMBER, 800, "middle", mono=True)
+    for i, lab in enumerate(["DNS", "TCP", "TLS", "HTTP/2", "close"]):
+        b += pill(60 + i * 104, 300, lab, [AMBER, VIOLET, GREEN, AMBER, RED][i], w=92)
+    banner_alt = ("A packet drawn as nested envelopes: Ethernet on a Hyper-V virtual network card, inside it IPv4 to "
+                  "140.82.113.4, then TCP to port 443, then TLS 1.3 with AES-128-GCM, and at the centre the HTTP/2 "
+                  "request HEAD / and its answer, 200 OK. Five steps: DNS, TCP, TLS, HTTP/2, close.")
+
+    o = backdrop([(300, 380, 190, CYAN, .18), (900, 380, 190, VIOLET, .18), (1100, 80, 140, AMBER, .16)])
+    o += (f'<text x="60" y="76" fill="{TEAL}" font-size="17" font-weight="700" letter-spacing="3.5">GITHUB.COM · 5 DEC 2026 · FROM WSL</text>'
+          f'<text x="60" y="126" fill="{INK}" font-size="44" font-weight="800">One request, 32 packets, 167 ms</text>'
+          f'<text x="60" y="162" fill="{SOFT}" font-size="20">curl -I https://github.com/, captured on lo and eth0, decrypted with a key log.</text>')
+    o += card(60, 192, 1080, 410)
+    x0, x1, ms_max = 290, 1110, 170
+    px = lambda ms: x0 + (x1 - x0) * ms / ms_max
+    lanes = [("HTTP/2 · DNS", AMBER), ("TLS", GREEN), ("TRANSPORT", VIOLET), ("INTERNET", CYAN), ("LINK", SOFT)]
+    for i, (name, col) in enumerate(lanes):
+        y = 214 + i * 64
+        o += t(110, y + 28, name, 13, col, 700, ls=2.5)
+        o += f'<line x1="{x0}" y1="{y + 22}" x2="{x1}" y2="{y + 22}" stroke="{col}" stroke-opacity=".18" stroke-width="1"/>'
+    bars = [(0, 0, 31, "DNS: A + AAAA", AMBER, False), (0, 105, 131, "HEAD / → 200", AMBER, False),
+            (1, 72, 105, "handshake + certs", GREEN, False), (1, 132, 167, "close_notify ×2", GREEN, False),
+            (2, 31, 64, "SYN, SYN-ACK, ACK", VIOLET, False), (2, 132, 167, "FIN ×2, RST ×2", VIOLET, False), (2, 0, 31, "UDP :53", VIOLET, True),
+            (3, 0, 31, "IPv4, loopback", CYAN, True), (3, 31, 167, "IPv4: my machine ⇄ 140.82.113.4", CYAN, False),
+            (4, 0, 31, "lo", SOFT, True), (4, 31, 167, "Ethernet on WSL's virtual network card", SOFT, False)]
+    for lane, a, z, lab, col, dashed in bars:
+        y = 214 + lane * 64 + 5
+        dash = ' stroke-dasharray="5 5"' if dashed else ""
+        o += (f'<rect x="{px(a):.1f}" y="{y}" width="{px(z) - px(a):.1f}" height="34" rx="9" fill="{col}" '
+              f'fill-opacity=".2" stroke="{col}"{dash}/>')
+        o += t((px(a) + px(z)) / 2, y + 23, lab, 13, INK, 700, "middle")
+    o += t((px(31) + px(64)) / 2, 214 + 2 * 64 + 58, "1 round trip: 33 ms", 12, VIOLET, 600, "middle")
+    for ms in (0, 31, 64, 105, 131, 167):
+        o += f'<line x1="{px(ms):.1f}" y1="534" x2="{px(ms):.1f}" y2="544" stroke="{SOFT}" stroke-width="1.5"/>'
+        o += t(px(ms), 562, f"{ms}", 13, SOFT, 600, "middle", mono=True)
+    o += f'<line x1="{x0}" y1="534" x2="{x1}" y2="534" stroke="{SOFT}" stroke-opacity=".5"/>' + t(x1, 586, "ms", 13, SOFT, 600, "end")
+    # TCP/IP has four layers; TLS and HTTP/2 are both its application layer, so one bracket spans the top two rows
+    o += (f'<path d="M98 222 H88 V320 H98" fill="none" stroke="{AMBER}" stroke-width="2"/>'
+          f'<text transform="translate(80 271) rotate(-90)" text-anchor="middle" fill="{AMBER}" font-size="12" '
+          f'font-weight="800" letter-spacing="2">APPLICATION</text>')
+    o += t(84, 586, "TCP/IP layers; TLS is part of the application layer", 13, SOFT, 500)
+    write(slug, banner_alt, b, o)
+
+
+# ---------- reading the wire with tshark (quick start) ----------
+def terminal(x, y, w, h, lines):
+    """A terminal window; lines = [(text, colour)], commands in TEAL start with '$'."""
+    o = card(x, y, w, h, rx=14)
+    for i, c in enumerate([RED, AMBER, GREEN]):
+        o += f'<circle cx="{x + 22 + i * 20}" cy="{y + 20}" r="6" fill="{c}" fill-opacity=".85"/>'
+    for i, (s, col) in enumerate(lines):
+        o += t(x + 22, y + 58 + i * 27, s, 15, col, 700 if s.startswith("$") else 500, mono=True)
+    return o
+
+
+def tshark():
+    slug = "reading-the-wire-with-tshark"
+    b = backdrop([(880, 360, 240, TEAL, .2), (300, 560, 170, VIOLET, .2), (1120, 90, 130, CYAN, .16)])
+    b += kicker("A QUICK START") + big(["Reading the wire", "with tshark"], "Nine recipes, run for real, in a repo you can clone.")
+    b += terminal(600, 226, 560, 306, [
+        ("$ tshark -D", TEAL), ("1. eth0   2. any   3. lo (Loopback)", SOFT),
+        ("$ tshark -r https.pcapng -Y dns", TEAL), ("DNS  Standard query A example.com", SOFT),
+        ("DNS  ... response A 172.66.147.243", SOFT),
+        ("$ tshark -r https.pcapng -T fields \\", TEAL), ("    -e tls.handshake.extensions_server_name", TEAL),
+        ("example.com", AMBER), ("$ █", TEAL)])
+    for i, (lab, col) in enumerate([("-f capture", VIOLET), ("-Y display", CYAN), ("-T fields", AMBER), ("-z stats", GREEN)]):
+        b += pill(60 + (i % 2) * 150, 330 + (i // 2) * 40, lab, col, w=136)
+    banner_alt = ("A terminal window running tshark: listing the interfaces eth0, any and lo; reading a capture with the "
+                  "display filter dns, which shows the lookup of example.com; and printing the name each TLS connection "
+                  "asked for, example.com. Beside it, four flags: -f capture, -Y display, -T fields, -z stats.")
+
+    o = backdrop([(300, 380, 190, TEAL, .18), (900, 380, 190, VIOLET, .18), (1100, 80, 140, CYAN, .16)])
+    o += (f'<text x="60" y="76" fill="{TEAL}" font-size="17" font-weight="700" letter-spacing="3.5">TSHARK · NINE RECIPES</text>'
+          f'<text x="60" y="126" fill="{INK}" font-size="44" font-weight="800">Capture once, read many times</text>'
+          f'<text x="60" y="162" fill="{SOFT}" font-size="20">Capturing needs root; every step after that only reads the file.</text>')
+    o += card(60, 192, 1080, 410)
+
+    def box(x, y, w, h, title, col, flags, ex):
+        return (f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="{col}" fill-opacity=".1" stroke="{col}" stroke-opacity=".8"/>'
+                + t(x + 16, y + 26, title, 13, col, 800, ls=2) + t(x + 16, y + 54, flags, 15, INK, 700, mono=True)
+                + t(x + 16, y + 78, ex, 13, SOFT, 500))
+
+    o += box(84, 214, 236, 96, "1 · FIND", TEAL, "-D", "which interface: eth0, lo")
+    o += box(364, 214, 330, 96, "2 · CAPTURE (root)", VIOLET, "-f  -i  -a  -w", "record DNS + HTTPS to a file")
+    o += flowline("M322 262 H360", TEAL, 2.5, glow=False) + flowline("M696 262 H736", VIOLET, 2.5, glow=False)
+    # the file
+    o += (f'<path d="M742 222 h112 l26 26 v62 h-138 z" fill="{AMBER}" fill-opacity=".14" stroke="{AMBER}" stroke-width="2"/>'
+          f'<path d="M854 222 v26 h26" fill="none" stroke="{AMBER}" stroke-width="2"/>')
+    o += t(811, 278, "https.pcapng", 14, INK, 700, "middle", mono=True) + t(811, 300, "28 packets", 12, SOFT, 600, "middle")
+    o += t(912, 254, "in /tmp,", 14, SOFT, 600) + t(912, 276, "never in git", 14, SOFT, 600)
+    steps = [("3 · READ", CYAN, "-r  -n  -V", "every packet"), ("4 · FILTER", CYAN, "-Y", "only what you ask"),
+             ("5 · EXTRACT", AMBER, "-T fields -e", "columns, CSV"), ("6 · SUMMARISE", GREEN, "-z", "conversations"),
+             ("7 · DECRYPT", RED, "-o tls.keylog…", "your own HTTPS")]
+    for i, (title, col, flags, ex) in enumerate(steps):
+        x = 84 + i * 210
+        o += flowline(f"M811 312 C811 360 {x + 98} 350 {x + 98} 396", AMBER, 2, glow=False)
+        o += box(x, 400, 196, 96, title, col, flags, ex)
+    o += pill(84, 534, "-f  capture filter: what is recorded · libpcap · port 53", VIOLET, w=500)
+    o += pill(604, 534, "-Y  display filter: what is shown · field names · dns", CYAN, w=516)
+    o += t(84, 586, "with several -i, put -f before them", 13, SOFT, 500)
+    write(slug, banner_alt, b, o)
+
+
 if __name__ == "__main__":
-    which = {"rfc": rfc, "antivirus": antivirus, "cheatsheet": cheatsheet}
+    which = {"rfc": rfc, "antivirus": antivirus, "cheatsheet": cheatsheet, "packets": packets, "tshark": tshark}
     for name in (sys.argv[2:] or which):
         which[name]()
