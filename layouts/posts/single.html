@@ -1,5 +1,5 @@
 {{/* Copy of themes/blowfish/layouts/_default/single.html (Blowfish v3.9.0) for posts, with these changes: the
-     Share button (layouts/partials/share.html) sits on the topic label's row, right-aligned; the reactions
+     Share button (layouts/partials/share.html) sits beside the topic label; the reactions
      (layouts/partials/reactions.html) sit under the date line; the theme's sharing-links.html is no longer drawn
      after the article.
      After a theme update, diff this file against the theme's and carry the change over. */}}
@@ -13,7 +13,7 @@
     {{ partial "reading-progress.html" . }}
   {{ end }}
   <article>
-    {{/* Hero (the topic label), with the Share button on the same row, right-aligned */}}
+    {{/* Hero (the topic label), with the Share button right beside it */}}
     <div class="post-top">
     {{ if .Params.showHero | default (site.Params.article.showHero | default false) }}
       {{ $heroStyle := .Params.heroStyle }}
@@ -30,7 +30,6 @@
     <style>
       .post-top { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
       .post-top > .topic-strip { margin: 0; }
-      .post-top > .share { margin-left: auto; }
     </style>
 
     {{/* Header */}}
