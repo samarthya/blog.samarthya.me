@@ -103,9 +103,15 @@ jobs:
       - name: Ask the portfolio to rebuild
         if: env.TOKEN != ''
         run: |
-          curl -sf -X POST \
+          # GitHub answers 204 (no body) on success. On failure, print its status and message (never the token):
+          # 401 = the token is wrong or expired; 403/404 = the token can't write to samarthya.github.io.
+          code=$(curl -s -o response.json -w '%{http_code}' -X POST \
             -H "Authorization: Bearer $TOKEN" \
             -H "Accept: application/vnd.github+json" \
             https://api.github.com/repos/samarthya/samarthya.github.io/dispatches \
-            -d '{"event_type":"blog-published","client_payload":{"sha":"${{ github.sha }}"}}'
-          echo "Portfolio rebuild requested"
+            -d '{"event_type":"blog-published","client_payload":{"sha":"${{ github.sha }}"}}')
+          if [ "$code" != "204" ]; then
+            echo "::error::Portfolio rebuild request failed: HTTP $code $(jq -r '.message // empty' response.json 2>/dev/null)"
+            exit 1
+          fi
+          echo "Portfolio rebuild requested (HTTP $code)"
