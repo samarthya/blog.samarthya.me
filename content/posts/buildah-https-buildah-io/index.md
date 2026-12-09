@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2023-03-07T12:00:00Z"
 slug: "buildah-https-buildah-io"
 description: "Buildah is a command-line tool used for building and managing OCI-compliant images. It is an alternative to Docker Build that provides greater flexibility and control over the image building process."
-categories: ["docker", "technical"]
+categories: ["technical"]
 tags: ["buildah", "docker"]
 aliases: ["/wps/2023/03/07/buildah-https-buildah-io/"]
 recovered: "Internet Archive snapshot 2026-05-18"

@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2022-02-16T12:00:00Z"
 slug: "serviceaccount"
 description: "If you have seen errors like these when deploying using a serviceAccount"
-categories: ["kubernetes", "technical"]
+categories: ["technical"]
 tags: ["docker", "kubernetes", "rbac", "serviceaccount"]
 aliases: ["/wps/2022/02/16/serviceaccount/"]
 recovered: "Internet Archive snapshot 2026-03-13"

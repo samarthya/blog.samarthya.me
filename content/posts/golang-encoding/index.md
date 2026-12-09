@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2021-01-30T12:00:00Z"
 slug: "golang-encoding"
 description: "Package encoding provide capabilities to convert data to and from byte-level and textual representations."
-categories: ["golang", "technical"]
+categories: ["technical"]
 tags: ["encoding", "gob", "golang"]
 aliases: ["/wps/2021/01/30/golang-encoding/"]
 recovered: "Internet Archive snapshot 2026-03-13"

@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2022-02-08T12:00:00Z"
 slug: "iac-infrastructure-as-code"
 description: "IaC tools like Terraform allows one to manage infrastructure with configuration files rather than through a graphical user interface."
-categories: ["iac", "technical"]
+categories: ["technical"]
 tags: ["iac", "terraform"]
 aliases: ["/wps/2022/02/08/iac-infrastructure-as-code/"]
 recovered: "Internet Archive snapshot 2026-05-18"

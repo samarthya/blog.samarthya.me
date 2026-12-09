@@ -3,7 +3,7 @@ title: "Matrix Multiplication to GPU’s"
 date: "2025-10-16T12:00:00Z"
 slug: "matrix-multiplication-to-gpus"
 description: "If you are like me, you must have stumbled on this question – Why is matrix multiplication so significant – especially in the AI/ML universe."
-categories: ["learn", "ml", "technical"]
+categories: ["learn", "technical"]
 tags: ["ai", "cuda", "gpu", "llm", "ml", "nvidia"]
 aliases: ["/wps/2025/10/16/matrix-multiplication-to-gpus/"]
 recovered: "Internet Archive snapshot 2026-06-10"

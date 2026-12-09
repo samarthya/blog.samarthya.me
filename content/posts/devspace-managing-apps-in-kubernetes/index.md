@@ -3,7 +3,7 @@ title: "`Devspace`: Managing Apps in Kubernetes"
 date: "2022-02-15T12:00:00Z"
 slug: "devspace-managing-apps-in-kubernetes"
 description: "Looking the official diagram from devspace which shows the benefits in detail"
-categories: ["kubernetes", "technical"]
+categories: ["technical"]
 tags: ["cluster", "docker", "gpu", "k3d", "kubernetes"]
 aliases: ["/wps/2022/02/15/devspace-managing-apps-in-kubernetes/"]
 recovered: "Internet Archive snapshot 2026-03-13"

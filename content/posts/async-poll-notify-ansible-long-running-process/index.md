@@ -3,7 +3,7 @@ title: "Async/Poll & Notify: Ansible Long running process"
 date: "2023-03-24T12:00:00Z"
 slug: "async-poll-notify-ansible-long-running-process"
 description: "Recently during our discussion with a client a problem was raised how to show progress for a long running Ansible playbook task & this blog is just an outcome of the things I tried and delivered."
-categories: ["ansible", "technical"]
+categories: ["technical"]
 tags: ["ansible", "async", "poll"]
 aliases: ["/wps/2023/03/24/async-poll-notify-ansible-long-running-process/"]
 recovered: "Internet Archive snapshot 2026-03-13"

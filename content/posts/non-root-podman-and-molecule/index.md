@@ -3,7 +3,7 @@ title: "Non root `podman` and `molecule`"
 date: "2024-02-13T12:00:00Z"
 slug: "non-root-podman-and-molecule"
 description: "On my Centos8 I was facing issue when I was trying to run Molecule on a centos machine which is running podman as a non root user."
-categories: ["ansible", "technical"]
+categories: ["technical"]
 tags: ["ansible", "docker", "molecule"]
 aliases: ["/wps/2024/02/13/non-root-podman-and-molecule/"]
 recovered: "Internet Archive snapshot 2026-05-18"

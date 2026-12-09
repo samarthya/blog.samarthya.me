@@ -3,7 +3,7 @@ title: "Know Thyself (Or At Least Try): Self-Awareness as the Foundation of Effe
 date: "2026-03-21T12:00:00Z"
 slug: "know-thyself-or-at-least-try-self-awareness-as-the-foundation-of-effective-leadership"
 description: "There’s a certain irony in leadership development."
-categories: ["leadership", "personal", "technical"]
+categories: ["personal", "technical"]
 tags: ["communication", "johari", "leadership", "style"]
 aliases: ["/wps/2026/03/21/know-thyself-or-at-least-try-self-awareness-as-the-foundation-of-effective-leadership/"]
 recovered: "Internet Archive snapshot 2026-06-10"

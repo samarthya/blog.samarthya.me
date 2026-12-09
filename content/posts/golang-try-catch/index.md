@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2021-02-22T12:00:00Z"
 slug: "golang-try-catch"
 description: "GoLang doesn’t have a try and catch like the popular C++ or Java languages, what it has is panic-recover."
-categories: ["golang", "technical"]
+categories: ["technical"]
 tags: ["defer", "golang", "panic", "recover", "try-catch"]
 aliases: ["/wps/2021/02/22/golang-try-catch/"]
 recovered: "Internet Archive snapshot 2026-03-13"

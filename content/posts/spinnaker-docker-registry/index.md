@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2022-02-04T12:00:00Z"
 slug: "spinnaker-docker-registry"
 description: "You will need a valid docker registry before you add any trigger in the pipeline in Spinnaker"
-categories: ["docker", "technical"]
+categories: ["technical"]
 tags: ["docker", "linux", "provider", "spinnaker"]
 aliases: ["/wps/2022/02/04/spinnaker-docker-registry/"]
 recovered: "Internet Archive snapshot 2026-05-18"

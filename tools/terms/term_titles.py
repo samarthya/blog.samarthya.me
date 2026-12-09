@@ -38,16 +38,22 @@ TAGS = {
     "x509": "X.509", "xee": "XEE", "xxe": "XXE", "zero-trust": "Zero trust",
 }
 
-CATEGORIES = {"ai": "AI", "iac": "IaC", "ml": "ML", "ssdlc": "SSDLC"}
+CATEGORIES = {"ml": "ML", "ssdlc": "SSDLC"}
 
-# Misspelled or duplicate tags that were merged into another. Their old addresses redirect to the tag that replaced
-# them, so links to /tags/<old>/ keep working. Each target gets a term page with its title and the redirects.
+# Misspelled or duplicate tags merged into another, and categories that only repeated a tag. Their old addresses
+# redirect to the tag that replaced them, so old links keep working. A bare name is an old tag; a path starting
+# with "/" is any old address (here, emptied categories). Each target gets a term page with its title and redirects.
 MERGED = {
     "ladakh": ("Ladakh", ["ladhak", "ladkah"]),
     "jinja2": ("Jinja2", ["jinga2"]),
     "kubernetes": ("Kubernetes", ["plaground"]),
     "security": ("Security", ["seuritypolicystructure"]),
     "v7.6": ("v7.6", ["v7-6"]),
+    "ansible": ("Ansible", ["/categories/ansible/"]),
+    "python": ("Python", ["/categories/python/"]),
+    "ai": ("AI", ["/categories/ai/"]),
+    "iac": ("IaC", ["/categories/iac/"]),
+    "leadership": ("Leadership", ["/categories/leadership/"]),
 }
 
 
@@ -57,7 +63,8 @@ def write(taxonomy: str, titles: dict[str, str], merged: dict | None = None) -> 
     for term, (title, old) in pages.items():
         page = ROOT / taxonomy / term / "_index.md"
         page.parent.mkdir(parents=True, exist_ok=True)
-        aliases = "".join(f"\n  - /{taxonomy}/{o}/" for o in old)
+        paths = [o if o.startswith("/") else f"/{taxonomy}/{o}/" for o in old]
+        aliases = "".join(f"\n  - {p}" for p in paths)
         front = f'title: "{title}"\n' + (f"aliases:{aliases}\n" if old else "")
         page.write_text(f"---\n{front}---\n", encoding="utf-8", newline="\n")
     return len(pages)

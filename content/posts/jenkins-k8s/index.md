@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2022-02-02T12:00:00Z"
 slug: "jenkins-k8s"
 description: "Deploying Jenkins on K8S cluster is as simple as"
-categories: ["kubernetes", "technical"]
+categories: ["technical"]
 tags: ["jenkins", "kubernetes"]
 aliases: ["/wps/2022/02/02/jenkins-k8s/"]
 recovered: "Internet Archive snapshot 2026-03-13"

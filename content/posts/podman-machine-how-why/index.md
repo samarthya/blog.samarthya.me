@@ -3,7 +3,7 @@ title: "Podman Machine: How & Why?"
 date: "2023-03-07T12:00:00Z"
 slug: "podman-machine-how-why"
 description: "Podman Machine is a tool that allows you to manage multiple Linux containers on your local system or on remote servers."
-categories: ["docker", "technical"]
+categories: ["technical"]
 tags: ["docker", "linux", "machine", "podman"]
 aliases: ["/wps/2023/03/07/podman-machine-how-why/"]
 recovered: "Internet Archive snapshot 2026-05-18"

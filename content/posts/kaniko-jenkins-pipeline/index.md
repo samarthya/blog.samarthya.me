@@ -3,7 +3,7 @@ title: "Kaniko: Jenkins Pipeline"
 date: "2022-02-11T12:00:00Z"
 slug: "kaniko-jenkins-pipeline"
 description: "So there are many things I have been simultaneously trying to learn & one of those is to learn how you can configure a pipeline"
-categories: ["docker", "golang", "kubernetes", "technical"]
+categories: ["golang", "technical"]
 tags: ["build", "docker", "jenkins", "kaniko", "kubernetes"]
 aliases: ["/wps/2022/02/11/kaniko-jenkins-pipeline/"]
 recovered: "Internet Archive snapshot 2026-05-18"

@@ -4,7 +4,7 @@ date: "2020-06-17T12:00:00Z"
 slug: "deviln-the-camera"
 description: "My little devil was trying her hands with a camera and her imagination of what she can fill in."
 categories: ["personal"]
-tags: ["image", "personal"]
+tags: ["image"]
 aliases: ["/wps/2020/06/17/deviln-the-camera/"]
 recovered: "Internet Archive snapshot 2026-04-21"
 ---

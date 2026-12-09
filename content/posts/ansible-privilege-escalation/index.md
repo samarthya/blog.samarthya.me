@@ -3,7 +3,7 @@ title: "Privilege Escalation: How a `remote_user` and a `become_user` works"
 date: "2024-07-26T12:00:00Z"
 slug: "ansible-privilege-escalation"
 description: "One of its Ansible’s features is the ability to execute tasks with elevated privileges, often necessary for managing system configurations. This process is known as privilege escalation."
-categories: ["ansible", "technical"]
+categories: ["technical"]
 tags: ["ansible"]
 aliases: ["/wps/2024/07/26/ansible-privilege-escalation/"]
 recovered: "Internet Archive snapshot 2026-03-13"
