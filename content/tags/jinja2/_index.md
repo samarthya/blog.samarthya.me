@@ -1,5 +1,5 @@
 ---
-title: "Ansible"
+title: "Jinja2"
 aliases:
   - /tags/jinga2/
 ---

@@ -4,7 +4,7 @@ date: "2023-02-08T12:00:00Z"
 slug: "ansible-templates"
 description: "Templates in Ansible are a type of file that contain configuration information or scripts written in a Jinja2 templating language."
 categories: ["technical"]
-tags: ["ansible", "templates"]
+tags: ["ansible", "jinja2", "templates"]
 aliases: ["/wps/2023/02/08/ansible-templates/"]
 recovered: "Internet Archive snapshot 2026-04-21"
 ---

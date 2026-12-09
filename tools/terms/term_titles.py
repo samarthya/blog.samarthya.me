@@ -44,7 +44,7 @@ CATEGORIES = {"ai": "AI", "iac": "IaC", "ml": "ML", "ssdlc": "SSDLC"}
 # them, so links to /tags/<old>/ keep working. Each target gets a term page with its title and the redirects.
 MERGED = {
     "ladakh": ("Ladakh", ["ladhak", "ladkah"]),
-    "ansible": ("Ansible", ["jinga2"]),
+    "jinja2": ("Jinja2", ["jinga2"]),
     "kubernetes": ("Kubernetes", ["plaground"]),
     "security": ("Security", ["seuritypolicystructure"]),
     "v7.6": ("v7.6", ["v7-6"]),
