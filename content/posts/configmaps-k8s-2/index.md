@@ -9,7 +9,7 @@ aliases: ["/wps/2020/08/21/configmaps-k8s-2/"]
 wp_id: 932
 ---
 
-We looked at using the environment variables using the configmap in the last [blog]({{< relref "/posts/configmap-k8s" >}}).
+We looked at using the environment variables using the configmap in the last blog.
 
 The config map remains the same but now in YAML.
 

@@ -115,7 +115,7 @@ reactionsApi = "https://hearts.bhanuni.in"
   showCategoriesInSecondaryColor = false # This will change the color of category badges, so the user can better distinguish between the two. Only if showTaxonomies is true.
   showAuthorsBadges = false
   showWordCount = false
-  sharingLinks = [ "linkedin", "x-twitter", "email" ]
+  sharingLinks = [ "linkedin", "twitter", "email" ]
   showZenMode = false
   # externalLinkForceNewTab = false # disable to allow external links in the same tab (defaults to true)
 
