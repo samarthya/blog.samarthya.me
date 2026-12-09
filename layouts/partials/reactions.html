@@ -1,10 +1,11 @@
-{{/* Reactions instead of comments: like, dislike, heart. Counts come from the Worker in tools/bhanuni/hearts.
-     Blowfish renders this partial when params.article.showComments is true; it only does anything on a post
-     and when params.reactionsApi is set. One reaction per post per browser (remembered in localStorage). */}}
+{{/* Reactions: like, dislike, heart. Counts come from the Worker in tools/bhanuni/hearts.
+     layouts/posts/single.html renders this under a post's date line, so readers see it without scrolling to the
+     end. It only does anything on a post and when params.reactionsApi is set. One reaction per post per browser
+     (remembered in localStorage). Its space is kept while the counts load, so the article doesn't jump down;
+     if the counter can't be reached the row is removed. */}}
 {{ with site.Params.reactionsApi }}
 {{ if eq $.Section "posts" }}
-<div class="reactions" data-api="{{ . }}" data-slug="{{ path.Base $.RelPermalink }}" hidden>
-  <p class="reactions-ask">Was this useful?</p>
+<div class="reactions loading" data-api="{{ . }}" data-slug="{{ path.Base $.RelPermalink }}">
   <div class="reactions-row" role="group" aria-label="React to this post">
     <button type="button" data-kind="like" aria-pressed="false" title="Like"><span aria-hidden="true">👍</span> <span class="n"></span><span class="sr">Like</span></button>
     <button type="button" data-kind="dislike" aria-pressed="false" title="Dislike"><span aria-hidden="true">👎</span> <span class="n"></span><span class="sr">Dislike</span></button>
@@ -12,8 +13,8 @@
   </div>
 </div>
 <style>
-  .reactions { margin: 1rem 0 .5rem; }
-  .reactions-ask { margin: 0 0 .5rem; font-size: .9rem; color: rgb(var(--color-neutral-500)); }
+  .reactions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: -.75rem 0 1.5rem; }
+  .reactions.loading { visibility: hidden; }
   .reactions-row { display: flex; gap: .5rem; flex-wrap: wrap; }
   .reactions button {
     display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .8rem; border-radius: 999px;
@@ -59,8 +60,8 @@
 
   fetch(api + '/reactions/' + slug)
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(d => { counts = d; render(); box.hidden = false; })
-    .catch(() => {});               // counter unreachable: show nothing rather than broken buttons
+    .then(d => { counts = d; render(); box.classList.remove('loading'); })
+    .catch(() => { box.hidden = true; });   // counter unreachable: show nothing rather than broken buttons
 })();
 </script>
 {{ end }}

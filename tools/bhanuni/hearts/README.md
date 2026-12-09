@@ -57,7 +57,7 @@ pick one reaction per post.
 
 | Piece | Where |
 |---|---|
-| The buttons | `layouts/partials/comments.html` (Blowfish shows it because `showComments = true` in `config/_default/params.toml`) |
+| The buttons | `layouts/partials/reactions.html`, placed under each post's date line by `layouts/posts/single.html` |
 | Switch it on or off | `reactionsApi` in `config/_default/params.toml` |
 
 ```bash

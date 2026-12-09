@@ -6,12 +6,15 @@ categories: ["technical"]
 tags: ["cloudflare", "serverless", "sqlite", "static-site", "hugo", "gallery"]
 featureimage: "feature.png"
 draft: false
+lastmod: 2026-12-08T19:50:00-05:00
 ---
 
+{{< alert "circle-info" >}}
+**Updated December 2026.** The like, dislike and heart buttons have moved from the end of each post to the top, under the date. The original text below still says "at the end"; [the update at the end](#update-december-2026-the-buttons-moved-to-the-top) explains the move and what it changed.
+{{< /alert >}}
+
 {{< lead >}}
-A static site is a printed book: anyone can read it, nobody can write in the margin. I wanted readers to leave a
-mark on my posts, and family to send a heart to my daughter's drawings, without opening the book to graffiti. The
-answer turned out to be very small: a counter that knows nothing about the people who press it.
+A static site is a printed book: anyone can read it, nobody can write in the margin. I wanted readers to leave a mark on my posts, and family to send a heart to my daughter's drawings, without opening the book to graffiti. The answer turned out to be very small: a counter that knows nothing about the people who press it.
 {{< /lead >}}
 
 ![Two pages on GitHub Pages, a blog post with like, dislike and heart buttons and the gallery with a heart per drawing, send one-tap requests to a small Cloudflare Worker. The Worker checks three things (the request comes from my site, the post is in the sitemap or the drawing is on the gallery page, and the reaction is like, dislike or heart) before one upsert into D1. D1 has two tables: hearts (id, n) and reactions (slug, kind, n). No names, emails or IP addresses are stored. Free plan: 100,000 Worker requests and 100,000 D1 row writes a day.](overview.svg "Two static pages, one small counter, nothing personal")
@@ -286,3 +289,28 @@ npx wrangler d1 execute bhanuni-hearts --remote \
 - [Partials: comments](https://blowfish.page/docs/partials/): Blowfish docs, `comments.html` and `showComments`
 - [TOML v1.0.0: Table](https://toml.io/en/v1.0.0#table): TOML spec, which keys belong to which section
 - [giscus](https://giscus.app/) and [utterances](https://utteranc.es/): the GitHub-based comment widgets I compared
+
+## Update, December 2026: the buttons moved to the top
+
+The reactions sat in the comments slot, after the article. Few readers scroll to the end of a long post, so few
+of them ever saw the buttons. They are now under the date and tags, where every reader sees them before the first
+paragraph. The "Was this useful?" line went too: the three icons say enough on their own.
+
+The comments slot was the only place Blowfish let me add something without changing the theme. The post header
+has no such slot. So I made one override: `layouts/posts/single.html` is a copy of the theme's own layout for a
+single page, used for posts only, with one added line that draws the reactions after the date line. The partial
+itself was renamed from `comments.html` to `reactions.html`, and `showComments` is now off, because nothing uses
+the comments slot any more. A copied layout doesn't follow theme updates, so the file starts with a note to
+compare it with the theme's version after each update.
+
+One new problem came with the move. The buttons stay hidden until the counts arrive, and at the end of a page
+that didn't matter. At the top, a row appearing a moment later pushes the whole article down while you start
+reading. So the row now keeps its space, invisible, while the counts load, and is removed only if the counter
+can't be reached.
+
+### Keywords
+
+| Keyword | Meaning here |
+|---|---|
+| **Layout override** | A file in the site's own `layouts/` folder with the same path as one in the theme. Hugo uses the site's file instead of the theme's. |
+| **Layout shift** | Content moving on the page after it first appears, for example when something loads late above it. |
