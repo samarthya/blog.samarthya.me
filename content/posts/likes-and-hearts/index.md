@@ -294,7 +294,8 @@ npx wrangler d1 execute bhanuni-hearts --remote \
 
 The reactions sat in the comments slot, after the article. Few readers scroll to the end of a long post, so few
 of them ever saw the buttons. They are now under the date and tags, where every reader sees them before the first
-paragraph. The "Was this useful?" line went too: the three icons say enough on their own.
+paragraph. The "Was this useful?" line went too: the three icons say enough on their own. The share buttons moved up beside them, labelled ("Share", LinkedIn, Email, Copy link): at
+the end they were bare icons that looked like my own profile links.
 
 The comments slot was the only place Blowfish let me add something without changing the theme. The post header
 has no such slot. So I made one override: `layouts/posts/single.html` is a copy of the theme's own layout for a

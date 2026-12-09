@@ -1,5 +1,5 @@
 {{/* Reactions: like, dislike, heart. Counts come from the Worker in tools/bhanuni/hearts.
-     layouts/posts/single.html renders this under a post's date line, so readers see it without scrolling to the
+     layouts/posts/single.html renders this under a post's date line, beside the share row, so readers see it without scrolling to the
      end. It only does anything on a post and when params.reactionsApi is set. One reaction per post per browser
      (remembered in localStorage). Its space is kept while the counts load, so the article doesn't jump down;
      if the counter can't be reached the row is removed. */}}
@@ -13,7 +13,7 @@
   </div>
 </div>
 <style>
-  .reactions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: -.75rem 0 1.5rem; }
+  .reactions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
   .reactions.loading { visibility: hidden; }
   .reactions-row { display: flex; gap: .5rem; flex-wrap: wrap; }
   .reactions button {

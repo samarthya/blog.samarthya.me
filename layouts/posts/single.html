@@ -1,5 +1,6 @@
 {{/* Copy of themes/blowfish/layouts/_default/single.html (Blowfish v3.9.0) for posts, with one change: the
-     reactions (layouts/partials/reactions.html) sit under the date line instead of after the article.
+     reactions (layouts/partials/reactions.html) and the share row (layouts/partials/share.html) sit under the
+     date line, and the theme's sharing-links.html is no longer drawn after the article.
      After a theme update, diff this file against the theme's and carry the change over. */}}
 {{ define "main" }}
   {{ .Scratch.Set "scope" "single" }}
@@ -34,7 +35,14 @@
       <div class="mt-1 mb-6 text-base text-neutral-500 dark:text-neutral-400 print:hidden">
         {{ partial "article-meta/basic.html" (dict "context" . "scope" "single") }}
       </div>
-      {{ partial "reactions.html" . }}
+      <div class="post-actions print:hidden">
+        {{ partial "reactions.html" . }}
+        {{ partial "share.html" . }}
+      </div>
+      <style>
+        .post-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+          gap: .75rem 1.5rem; margin: -.75rem 0 1.5rem; }
+      </style>
       {{ if not (.Params.showAuthorBottom | default (site.Params.article.showAuthorBottom | default false)) }}
         {{ template "SingleAuthor" . }}
       {{ end }}
@@ -84,7 +92,6 @@
           {{ template "SingleAuthor" . }}
         {{ end }}
         {{ partial "series/series-closed.html" . }}
-        {{ partial "sharing-links.html" . }}
         {{ partial "related.html" . }}
       </div>
     </section>
