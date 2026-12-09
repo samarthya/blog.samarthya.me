@@ -2,7 +2,7 @@
 title: "My cryptography cheat sheet"
 date: 2026-12-05T08:45:00-05:00
 lastmod: 2026-12-05T11:55:00-05:00
-description: "A one-page refresher for every cryptography name in my posts on TLS and the quantum threat: the three jobs, AES and its modes (ECB, CBC, CTR, GCM), AEAD, hashes, HKDF, key exchange, signatures and curve names, the new post-quantum standards, and the TLS and inventory words. One line each, with the standard it comes from."
+description: "My one-page bookmark for the acronyms in my TLS and quantum posts: AES and its modes, AEAD, hashes, HKDF, key exchange, signatures and curve names, the new post-quantum standards, and the TLS and inventory words. One line each, with the standard it comes from."
 categories: ["technical"]
 tags: ["security", "learning", "pqc", "tls"]
 featureimage: "feature.png"
@@ -10,17 +10,17 @@ draft: false
 ---
 
 {{< lead >}}
-While writing about the locks behind HTTPS and the quantum threat, I kept opening the same tabs to check what GCM
-was, which curve `prime256v1` is, or how big a SHA-384 is. This page is those tabs, folded into one sheet.
+I throw a lot of acronyms around in my posts on TLS and the quantum threat: GCM, HKDF, X25519, ML-KEM, and more. It
+is easy to get lost in them, me included. So here they are on one page, my bookmark for when a name stops making
+sense.
 {{< /lead >}}
 
-![A one-page cheat sheet in five panels. The three jobs: agree a key, prove who's talking, encrypt the data, with hashes throughout. AES modes: ECB repeats patterns, CBC chains blocks, CTR uses a counter, GCM adds a tag; never reuse an IV with the same key. Reading TLS_AES_128_GCM_SHA256: protocol, cipher and key size, mode, hash for HKDF. Hashes: SHA-256, SHA-384, SHA-512 sizes. New locks: ML-KEM, ML-DSA, SLH-DSA.](overview.svg "The tabs I kept open, on one page")
+![A one-page cheat sheet in five panels. The three jobs: agree a key, prove who's talking, encrypt the data, with hashes throughout. AES modes: ECB repeats patterns, CBC chains blocks, CTR uses a counter, GCM adds a tag; never reuse an IV with the same key. Reading TLS_AES_128_GCM_SHA256: protocol, cipher and key size, mode, hash for HKDF. Hashes: SHA-256, SHA-384, SHA-512 sizes. New locks: ML-KEM, ML-DSA, SLH-DSA.](overview.svg "All the acronyms on one page")
 
-It's a refresher, not a course: one line per word, and the standard it comes from. The story behind most of these
-starts in [The locks I use without noticing]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}). If
-symmetric, asymmetric, cipher and mode are new words, the [update to my SSL/TLS post]({{< relref "/posts/ssl-tls" >}})
-explains them properly, and the [update to my Handshake post]({{< relref "/posts/handshake" >}}) shows them in a real
-capture.
+One line per name, and the standard it comes from. Where a name needs more than a line, the longer story is in
+[The locks I use without noticing]({{< relref "/posts/quantum-safe-0-locks-i-use-every-day" >}}), the
+[update to my SSL/TLS post]({{< relref "/posts/ssl-tls" >}}) and the
+[update to my Handshake post]({{< relref "/posts/handshake" >}}).
 
 ## The three jobs
 
