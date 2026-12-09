@@ -3,7 +3,7 @@ title: "Security Standards, Baselines and Guidelines: Formalized security policy
 date: "2021-03-08T08:58:48Z"
 slug: "security-standards-baselines-and-guidelines-formalized-security-policy-structure"
 categories: ["technical"]
-tags: ["baselines", "cissp", "guidelines", "seuritypolicystructure", "standards"]
+tags: ["baselines", "cissp", "guidelines", "security", "standards"]
 aliases: ["/wps/2021/03/08/security-standards-baselines-and-guidelines-formalized-security-policy-structure/"]
 wp_id: 1367
 ---

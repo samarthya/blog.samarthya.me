@@ -5,7 +5,7 @@ date: "2020-02-24T12:00:00Z"
 slug: "elasticsearch-v7-6-2"
 description: "In the previous blog we searched for a match\\all, and sorted it by age. In this we will improve upon the query we are writing and look for other options."
 categories: ["technical"]
-tags: ["elasticsearch", "v7-6"]
+tags: ["elasticsearch", "v7.6"]
 aliases: ["/wps/2020/02/24/elasticsearch-v7-6-2/"]
 recovered: "Internet Archive snapshot 2026-03-13"
 ---

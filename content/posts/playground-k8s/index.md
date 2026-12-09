@@ -4,7 +4,7 @@ featureimage: "feature.png"
 date: "2020-08-31T09:39:33Z"
 slug: "playground-k8s"
 categories: ["technical"]
-tags: ["plaground"]
+tags: ["kubernetes"]
 aliases: ["/wps/2020/08/31/playground-k8s/"]
 wp_id: 1003
 ---
