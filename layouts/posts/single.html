@@ -1,6 +1,7 @@
-{{/* Copy of themes/blowfish/layouts/_default/single.html (Blowfish v3.9.0) for posts, with one change: the
-     reactions (layouts/partials/reactions.html) and the share row (layouts/partials/share.html) sit under the
-     date line, and the theme's sharing-links.html is no longer drawn after the article.
+{{/* Copy of themes/blowfish/layouts/_default/single.html (Blowfish v3.9.0) for posts, with these changes: the
+     Share button (layouts/partials/share.html) sits on the topic label's row, right-aligned; the reactions
+     (layouts/partials/reactions.html) sit under the date line; the theme's sharing-links.html is no longer drawn
+     after the article.
      After a theme update, diff this file against the theme's and carry the change over. */}}
 {{ define "main" }}
   {{ .Scratch.Set "scope" "single" }}
@@ -12,7 +13,8 @@
     {{ partial "reading-progress.html" . }}
   {{ end }}
   <article>
-    {{/* Hero */}}
+    {{/* Hero (the topic label), with the Share button on the same row, right-aligned */}}
+    <div class="post-top">
     {{ if .Params.showHero | default (site.Params.article.showHero | default false) }}
       {{ $heroStyle := .Params.heroStyle }}
       {{ if not $heroStyle }}{{ $heroStyle = site.Params.article.heroStyle }}{{ end }}
@@ -23,6 +25,13 @@
         {{ partial "hero/basic.html" . }}
       {{ end }}
     {{ end }}
+      {{ partial "share.html" . }}
+    </div>
+    <style>
+      .post-top { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
+      .post-top > .topic-strip { margin: 0; }
+      .post-top > .share { margin-left: auto; }
+    </style>
 
     {{/* Header */}}
     <header id="single_header" class="mt-5 max-w-prose">
@@ -37,7 +46,6 @@
       </div>
       <div class="post-actions print:hidden">
         {{ partial "reactions.html" . }}
-        {{ partial "share.html" . }}
       </div>
       <style>
         .post-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
