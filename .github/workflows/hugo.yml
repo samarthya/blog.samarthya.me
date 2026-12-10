@@ -1,9 +1,12 @@
-# Build the Hugo site and deploy it to GitHub Pages on every push to main.
+# Build the Hugo site and deploy it to GitHub Pages on every push to main, and once a day so that
+# stats.json (reading numbers for about.samarthya.me) is never more than a day old.
 name: Deploy Hugo site to Pages
 
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "17 10 * * *" # daily, 10:17 UTC (early morning in New York); GitHub may run it a little late
   workflow_dispatch:
 
 permissions:
@@ -57,6 +60,22 @@ jobs:
         run: |
           hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
 
+      # Reading numbers from Google Analytics, joined to public/catalog.json, as public/stats.json.
+      # GA4_SERVICE_ACCOUNT_KEY: the service-account key (JSON) with Viewer access to the GA4 property.
+      # Without it, or if Google fails, the published stats.json is kept and the deploy carries on.
+      - name: Reading stats (stats.json)
+        env:
+          GA4_KEY_JSON: ${{ secrets.GA4_SERVICE_ACCOUNT_KEY }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/stats"
+          "$RUNNER_TEMP/stats/bin/pip" install -q google-analytics-data==0.23.3
+          if [ -n "$GA4_KEY_JSON" ]; then
+            printf '%s' "$GA4_KEY_JSON" > "$RUNNER_TEMP/ga4.json"
+            export GA4_KEY="$RUNNER_TEMP/ga4.json"
+          fi
+          "$RUNNER_TEMP/stats/bin/python" tools/stats/build_stats.py public/catalog.json public/stats.json
+          rm -f "$RUNNER_TEMP/ga4.json"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v5
         with:
@@ -81,7 +100,9 @@ jobs:
   # Its build reads https://samarthya.me/latest.json, which the CDN caches for up to 10 minutes, so wait until
   # the live file is newer than this deploy first. Needs the PORTFOLIO_DISPATCH_TOKEN secret: a fine-grained
   # token for samarthya/samarthya.github.io only, with "Contents: Read and write". Without it the job is skipped.
+  # Not on the daily run: only new posts change the portfolio's list.
   notify-portfolio:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     needs: deploy
     env:
