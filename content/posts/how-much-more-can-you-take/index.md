@@ -1,40 +1,53 @@
 ---
 title: "How much more can you take?"
 date: "2019-02-25T12:00:00Z"
+lastmod: 2026-12-10T08:30:00-05:00
 slug: "how-much-more-can-you-take"
-description: "Most of the times it is my wife who is diligently taking care of my little devil and sometimes I tag along."
+description: "An evening in a park, a child who fell, and how quickly a crowd decides who is to blame when the other child can't explain herself."
 categories: ["personal"]
 tags: ["autism"]
 aliases: ["/wps/2019/02/25/how-much-more-can-you-take/"]
 recovered: "Internet Archive snapshot 2026-04-21"
 ---
 
-Most of the times it is my wife who is diligently taking care of my little devil and sometimes I tag along. She is the one who has taken up the mettle of enduring the mud and crap the society throws at her. She is the one who has even given me courage everyday. One such face-offs she had quiet recently was when she was out with my little one, on one of the usual evening outings. My daughter is restless, full of energy and obviously autistic. Her biggest shortcoming she is unable to learn the semantics of – what you call a normal conversation.
+It was an ordinary evening in a neighbourhood park. A mother was out with her daughter, as on most evenings: a girl
+of about six, restless, full of energy, and autistic. She chirped, ran, and copied the sounds and movements around her.
+What she couldn't do was hold what most people would call a normal conversation, or explain herself when something
+went wrong.
 
-But there she was chirping, running, imitating (in gestured and sounds) surroundings and we had a neighbor’s family visiting them. Just to elaborate – old couple visiting their daughter and their grandchild. Usually you associate maturity with white hairs right? Not on this day.
+That week an elderly couple had been visiting their own daughter nearby, and came to the park with their
+granddaughter. The mother had already spoken to them more than once: please be careful, my daughter has a lot of
+energy and sometimes can't control her speed, she might bump into your little one. The warning was heard, but not the
+way it was meant. Before long the grandmother was using the girl to get her own grandchild to behave:
 
-My devil was usual energetic and to be fair they had been visiting the same spot for more than a week and we had foretold them please be cautious, my daughter is very energetic and sometimes cannot control her speed and might bump into you. The adverse effect it had was the Grand-mom using my daughter as an excuse to discipline her child.
+> Didi (elder sister) will come and hit you, so eat this up.
 
-> Kiddo – Didi (elder sister in Hindi) will come and hit you, so eat this up.
+On this evening the grandmother was chatting, and the grandfather sat a little way off on his phone. The mother stayed
+close to her daughter, as she always did. The granddaughter was walking on the park's ramp when the girl came running
+past, close enough to startle her. The little one fell, and fell badly. The mother was nearest and picked her up, but
+the child was already crying.
 
-On this fateful day she was busy chit chatting with the old punk not far behind gossiping on his mobile. My wife closely walking around my daughter and their grand-daughter in close proximity trying to play with my little one. As, she was walking around she started walking on the ramp of the park and my daughter came rushing in close enough for the poor kid to feel scared and she fell. She fell awkwardly. My wife the closest picked her up, but by that time damage was done. She was wailing and whimpering. Obviously concerned parent or in this case grand parents were shocked but they knew very little of what happened.
+It happened in seconds. Nobody saw quite how.
 
-Our unfortunate story; Their kid can talk and make stories and my daughter cannot. This is why we are always super alert and always around my daughter just in case and to prevent any mishaps. It is another story where we see other kids hitting my daughter and she not even protesting just to be part of that group and we silently crying to see her seek the approval of the heartless and selfish at times bunch.
+What followed took much longer. The grandfather, from Jhunjhunu in Rajasthan, as he had told everyone himself, got
+up from his phone. Without asking what had happened he grabbed the girl by the hand, a man well past sixty-five
+holding a child not yet six, tightly, and shook her and shouted at her:
 
-Coming back to the story, so the Grandpa from Rajasthan Jhunjhunu (He himself told) wakes up and starts yelling and throwing a fit. He (more than 65 for sure) hold my daughter hand (less than 6) in a fit of anger. Tightly, he shrugs her, berates her, shouts at her.
+> Tu pagal hai? (Are you mad?)
 
-> Tu pagal hai? (Are you mad)
+The mother tried to explain. He wasn't listening. The shouting turned into something worse:
 
-My wife who is standing close by tries to logic with him and tell what actually happened, but he is drowned in his hatred and keeps repeating the same message and the tone.
+> People like them should be kept in jail!
 
-Then begins the onslaught on insensitivity.
+There was more, and none of it is worth repeating. The mother kept her calm through all of it, though there was a
+storm inside her.
 
-> You need to keep people like them in jail!
+And the girl? Within minutes she was back to herself, chirping and running, unaware of what had just been said about
+her.
 
-He took many names and kept saying things my fingers cannot even type and my brave wife kept her calm (even though there was a storm raging inside her) and tried her best.
+That is the part that stays. The other child could cry and tell her story; this one couldn't tell hers. So
+the story was decided for her, in a few seconds, by people who didn't know her and didn't ask. Families like hers learn
+to stay alert every minute, to prevent the accident and to absorb the anger when one happens anyway. They also learn
+how often kindness is missing where you would most expect it, even in people old enough to know better.
 
-> She sobbed, but held on.
-
-She called me after good half an hour to tell me what happened. I was just speechless feeling devastated and yet franatically angry within. She just revealed the whole scene as it happened, and something kept dying with each word within me. She sobbed a little, but the mother in her kept her together.
-
-My daughter was back to her usual self chirping, running and oblivious to the hatred this old man had poured out on her. Well she is autistic not naughty and only we know it not the world.
+She wasn't naughty. She was autistic. The world just didn't stop long enough to find out.
