@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" font-family="Segoe UI, system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif">
+  <title>Two panels. Left, what Shor breaks: the remainders of powers of 7 divided by 15 repeat as 7, 4, 13, 1, so the period is 4; 7 squared is 49, and the greatest common divisors of 48 and 50 with 15 give the factors 3 and 5. Right, what lattices keep: a slanted grid of points with one point nudged off the grid; finding the grid point it came from is easy in 2 dimensions and hard in 768, the size in ML-KEM-768.</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#1e1b4b"/></linearGradient>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.2" fill="#ffffff" fill-opacity=".07"/></pattern>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000" flood-opacity=".35"/></filter>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#dots)"/>
+
+  <text x="40" y="52" fill="#fca5a5" font-size="18" font-weight="700" letter-spacing="3">QUANTUM-SAFE · EXPLAINED</text>
+  <text x="40" y="104" fill="#ffffff" font-size="44" font-weight="800">A rhythm to find, and a grid without one</text>
+  <text x="40" y="140" fill="#cbd5e1" font-size="21">Why Shor's algorithm opens RSA but not ML-KEM</text>
+
+  <!-- LEFT: Shor -->
+  <g filter="url(#sh)"><rect x="40" y="168" width="550" height="400" rx="16" fill="#111827" stroke="#334155"/></g>
+  <text x="64" y="204" fill="#ef4444" font-size="15" font-weight="800" letter-spacing="2.5">WHAT SHOR BREAKS · RSA, ECDH, ECDSA</text>
+  <text x="64" y="238" fill="#e2e8f0" font-size="17">Remainders of 7¹, 7², 7³ … after dividing by 15</text>
+  <g font-family="Consolas, Menlo, monospace" font-size="22" font-weight="700" text-anchor="middle">
+    <rect x="64"  y="256" width="56" height="48" rx="10" fill="#1f2937" stroke="#f97316"/><text x="92"  y="288" fill="#ffffff">7</text>
+    <rect x="128" y="256" width="56" height="48" rx="10" fill="#1f2937" stroke="#f97316"/><text x="156" y="288" fill="#ffffff">4</text>
+    <rect x="192" y="256" width="56" height="48" rx="10" fill="#1f2937" stroke="#f97316"/><text x="220" y="288" fill="#ffffff">13</text>
+    <rect x="256" y="256" width="56" height="48" rx="10" fill="#f97316" fill-opacity=".18" stroke="#f97316"/><text x="284" y="288" fill="#fdba74">1</text>
+    <rect x="320" y="256" width="56" height="48" rx="10" fill="#1f2937" stroke="#475569"/><text x="348" y="288" fill="#94a3b8">7</text>
+    <rect x="384" y="256" width="56" height="48" rx="10" fill="#1f2937" stroke="#475569"/><text x="412" y="288" fill="#94a3b8">4</text>
+    <rect x="448" y="256" width="56" height="48" rx="10" fill="#1f2937" stroke="#475569"/><text x="476" y="288" fill="#94a3b8">13</text>
+    <rect x="512" y="256" width="56" height="48" rx="10" fill="#f97316" fill-opacity=".18" stroke="#475569"/><text x="540" y="288" fill="#94a3b8">1</text>
+  </g>
+  <path d="M66 318 V328 H310 V318" fill="none" stroke="#f97316" stroke-width="2"/>
+  <text x="188" y="352" fill="#fdba74" font-size="17" font-weight="700" text-anchor="middle">period = 4, then it repeats</text>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="19">
+    <text x="64" y="398" fill="#e2e8f0">half the period: 7² = 49</text>
+    <text x="64" y="432" fill="#e2e8f0">gcd(48, 15) = <tspan fill="#22c55e" font-weight="700">3</tspan></text>
+    <text x="300" y="432" fill="#e2e8f0">gcd(50, 15) = <tspan fill="#22c55e" font-weight="700">5</tspan></text>
+    <text x="64" y="466" fill="#e2e8f0">3 × 5 = 15  <tspan fill="#22c55e">✓ factored</tspan></text>
+  </g>
+  <rect x="64" y="494" width="502" height="52" rx="12" fill="#ef4444" fill-opacity=".12" stroke="#ef4444" stroke-opacity=".6"/>
+  <text x="315" y="517" fill="#fecaca" font-size="15.5" text-anchor="middle">For RSA-2048 the rhythm is far too long to walk.</text>
+  <text x="315" y="537" fill="#fecaca" font-size="15.5" text-anchor="middle">A quantum computer finds it by interference.</text>
+
+  <!-- RIGHT: lattices -->
+  <g filter="url(#sh)"><rect x="610" y="168" width="550" height="400" rx="16" fill="#111827" stroke="#334155"/></g>
+  <text x="634" y="204" fill="#22c55e" font-size="15" font-weight="800" letter-spacing="2.5">WHAT LATTICES KEEP · ML-KEM, ML-DSA</text>
+  <text x="634" y="238" fill="#e2e8f0" font-size="17">A grid of points, and one point nudged off it</text>
+
+  <!-- slanted lattice: basis (64,0) and (22,44) -->
+  <g fill="#a78bfa">
+    <circle cx="650" cy="276" r="4.5"/><circle cx="714" cy="276" r="4.5"/><circle cx="778" cy="276" r="4.5"/><circle cx="842" cy="276" r="4.5"/><circle cx="906" cy="276" r="4.5"/>
+    <circle cx="672" cy="320" r="4.5"/><circle cx="736" cy="320" r="4.5"/><circle cx="800" cy="320" r="4.5"/><circle cx="864" cy="320" r="4.5"/><circle cx="928" cy="320" r="4.5"/>
+    <circle cx="694" cy="364" r="4.5"/><circle cx="758" cy="364" r="4.5"/><circle cx="822" cy="364" r="4.5"/><circle cx="886" cy="364" r="4.5"/><circle cx="950" cy="364" r="4.5"/>
+    <circle cx="716" cy="408" r="4.5"/><circle cx="780" cy="408" r="4.5"/><circle cx="844" cy="408" r="4.5"/><circle cx="908" cy="408" r="4.5"/><circle cx="972" cy="408" r="4.5"/>
+    <circle cx="738" cy="452" r="4.5"/><circle cx="802" cy="452" r="4.5"/><circle cx="866" cy="452" r="4.5"/><circle cx="930" cy="452" r="4.5"/><circle cx="994" cy="452" r="4.5"/>
+  </g>
+  <!-- basis arrows -->
+  <g stroke="#22d3ee" stroke-width="2.5" fill="none">
+    <path d="M736 320 L796 320"/><path d="M790 315 L800 320 L790 325"/>
+    <path d="M736 320 L756 358"/><path d="M749 355 L758 364 L759 351"/>
+  </g>
+  <text x="806" y="312" fill="#22d3ee" font-size="13">basis</text>
+  <!-- nudged point -->
+  <line x1="822" y1="364" x2="838" y2="350" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 3"/>
+  <circle cx="838" cy="350" r="7" fill="#fbbf24" filter="url(#glow)"/>
+  <circle cx="642" cy="477" r="6" fill="#fbbf24"/>
+  <text x="656" y="482" fill="#fde68a" font-size="14"><tspan font-weight="700">your point:</tspan> which grid point did it come from?</text>
+
+  <g font-size="15">
+    <rect x="1020" y="270" width="118" height="36" rx="18" fill="#22c55e" fill-opacity=".15" stroke="#22c55e"/>
+    <text x="1079" y="293" fill="#86efac" text-anchor="middle" font-weight="700">2-D: easy</text>
+    <rect x="1020" y="320" width="118" height="54" rx="14" fill="#ef4444" fill-opacity=".14" stroke="#ef4444"/>
+    <text x="1079" y="343" fill="#fecaca" text-anchor="middle" font-weight="700">768-D: hard</text>
+    <text x="1079" y="363" fill="#fecaca" text-anchor="middle" font-size="12.5" font-family="Consolas, Menlo, monospace">256 × 3</text>
+  </g>
+  <text x="1079" y="398" fill="#94a3b8" font-size="13" text-anchor="middle" font-family="Consolas, Menlo, monospace">ML-KEM-768</text>
+
+  <rect x="634" y="494" width="502" height="52" rx="12" fill="#22c55e" fill-opacity=".1" stroke="#22c55e" stroke-opacity=".6"/>
+  <text x="885" y="517" fill="#bbf7d0" font-size="15.5" text-anchor="middle">The secret hides in small errors (LWE).</text>
+  <text x="885" y="537" fill="#bbf7d0" font-size="15.5" text-anchor="middle">No rhythm is known for a quantum computer to find.</text>
+
+  <text x="600" y="602" fill="#94a3b8" font-size="15" text-anchor="middle">Shor needs a repeating pattern. A noisy grid of hundreds of dimensions doesn't offer one that anyone has found.</text>
+</svg>

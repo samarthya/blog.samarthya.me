@@ -1,7 +1,7 @@
 ---
 title: "Who's already working on it?"
 date: 2026-12-05T13:40:00-05:00
-lastmod: 2026-12-05T14:39:00-05:00
+lastmod: 2026-12-09T20:05:00-05:00
 description: "The Post-Quantum Cryptography Alliance is a Linux Foundation group that ships open-source PQC code: Open Quantum Safe, PQ Code Package and CBOMkit. Its advice in December 2026 fits in four steps: inventory, abstract, go hybrid, test the alternatives."
 categories: ["technical"]
 tags: ["security", "learning", "ssdlc", "pqc"]
@@ -57,7 +57,8 @@ put it to work.
 
 The clearest statement I found is the PQCA's
 [2 December 2026 post](https://pqca.org/blog/2026/ring-lwe-is-solvable-in-quantum-quasipolynomial-time-and-more-the-pqca-perspective/),
-written in response to new lattice research. It asks one question: "if the math under your cryptography changes, can
+written in response to new lattice research (what a lattice is:
+[What Shor breaks, what lattices keep]({{< relref "/posts/what-shor-breaks-what-lattices-keep" >}})). It asks one question: "if the math under your cryptography changes, can
 your systems change with it?" Its answer is "Most can't, because the algorithms are hard-coded into business logic and
 nobody knows exactly where." Then it lists what to do. I have kept their order.
 

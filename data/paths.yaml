@@ -40,6 +40,8 @@ paths:
         steps:
           - post: quantum-safe-1-why-i-started-worrying
             learn: "Harvest now, decrypt later: why messages sent today are already at risk, and what quantum-safe means."
+          - post: what-shor-breaks-what-lattices-keep
+            learn: "Shor's algorithm and lattices in plain words: the rhythm a quantum computer finds, and the noisy grid it can't."
           - post: quantum-safe-2-holding-the-new-locks
             learn: "The new locks in action: ML-KEM agreeing a key in Go, all three signing in OpenSSL."
       - name: "Getting ready"

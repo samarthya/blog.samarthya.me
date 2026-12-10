@@ -1,7 +1,7 @@
 ---
 title: "Saved today, read tomorrow"
 date: 2026-12-05T01:27:00-05:00
-lastmod: 2026-12-05T12:39:00-05:00
+lastmod: 2026-12-09T20:05:00-05:00
 description: "In 1943 the US Army began saving Soviet telegrams it couldn't read, and read some of them years later. The same patience now threatens the locks the internet has used since 1977, and that is why everyone suddenly talks about being 'quantum-safe'."
 categories: ["technical"]
 tags: ["security", "learning", "ssdlc", "pqc"]
@@ -61,6 +61,7 @@ In November 1994, Peter Shor presented a paper at a computer-science symposium:
 ["Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer"](https://arxiv.org/abs/quant-ph/9508027).
 Factoring and discrete logarithms are exactly the two "hard" problems that RSA, Diffie-Hellman and elliptic-curve
 cryptography rest on. Shor showed that a quantum computer could solve them efficiently.
+(How it does that, in plain words, is in [What Shor breaks, what lattices keep]({{< relref "/posts/what-shor-breaks-what-lattices-keep" >}}).)
 
 There was a catch, and it's in the abstract: the algorithms run on a "hypothetical quantum computer". In 1994 nobody
 had one. For most of the thirty years since, that was the comforting part of the story.
@@ -118,7 +119,8 @@ starting with a call for submissions in 2016, while cryptographers around the wo
 | **FIPS 205** | **SLH-DSA** (SPHINCS+) | The same, as "a backup method in case ML-DSA proves vulnerable" | Hash functions |
 
 The backup is built on different maths on purpose: if someone finds a weakness in lattices, SLH-DSA, which rests
-only on hashes, still stands. For key agreement, the same role goes to
+only on hashes, still stands. (What a lattice is, and why Shor's trick doesn't work on one, is in
+[What Shor breaks, what lattices keep]({{< relref "/posts/what-shor-breaks-what-lattices-keep" >}}).) For key agreement, the same role goes to
 [HQC, chosen in March 2025](https://www.nist.gov/news-events/news/2025/03/nist-selects-hqc-fifth-algorithm-post-quantum-encryption).
 A fourth standard, **FN-DSA** (FIPS 206, from FALCON), was announced as coming next. NIST's advice on the day was
 short: "Go ahead and start using these three."
