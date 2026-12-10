@@ -13,4 +13,4 @@ This is the inspiration that drives me & my better half every day.
 
 > I don’t think the worst thing that can happen to anyone is raising a child with special needs. I think the worst thing is to raise the child who is cruel to those with special needs.
 >
-> Ranjana Smarthya
+> Ranjana Samarthya
